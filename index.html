@@ -1,11 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novela Gráfica | Carlos</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crónicas del Invierno Azul</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,600;0,800;1,500&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-    
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="cabecera__titulos">
+      <h1 class="cabecera__titulo" id="titulo-libro">Crónicas del Invierno Azul</h1>
+      <p class="cabecera__capitulo" id="capitulo">Capítulo IV · El Lago Helado</p>
+    </div>
+    <div class="cabecera__acciones">
+      <button class="boton-texto" id="ir-marca" type="button" hidden>
+        <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M0 0h12v16l-6-4-6 4z"/></svg>
+        Ir al marcapáginas
+      </button>
+      <button class="boton-texto" id="btn-marca" type="button">
+        <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M0 0h12v16l-6-4-6 4z"/></svg>
+        <span id="btn-marca-texto">Poner marcapáginas</span>
+      </button>
+      <span class="insignia-pagina" id="insignia-pagina">Pág. 96 – 97</span>
+    </div>
+  </header>
+
+  <!-- ============ LIBRO ============ -->
+  <main class="escenario">
+    <button class="flecha" id="flecha-anterior" type="button" aria-label="Página anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="libro" id="libro">
+      <!-- Cinta del marcapáginas: cuelga del borde superior cuando está puesta -->
+      <button class="cinta" id="cinta" type="button" aria-pressed="false" title="Poner marcapáginas aquí (B)">
+        <span class="solo-lectores">Marcapáginas</span>
+      </button>
+
+      <section class="pagina pagina--izq" id="pagina-izq" aria-label="Página izquierda"></section>
+      <div class="lomo" aria-hidden="true"></div>
+      <section class="pagina pagina--der" id="pagina-der" aria-label="Página derecha"></section>
+
+      <!-- Hoja que se voltea al pasar página (se rellena desde app.js) -->
+      <div class="hoja-volteo" id="hoja-volteo" aria-hidden="true" inert></div>
+    </div>
+
+    <button class="flecha" id="flecha-siguiente" type="button" aria-label="Página siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </main>
+
+  <!-- ============ BARRA DE NAVEGACIÓN ============ -->
+  <nav class="barra" aria-label="Navegación del libro">
+    <button class="barra__btn" id="btn-anterior" type="button">← Página anterior</button>
+    <span class="barra__estado" id="estado-pliego">Pliego 1 de 1</span>
+    <button class="barra__btn barra__btn--principal" id="btn-siguiente" type="button">Página siguiente →</button>
+  </nav>
+  <p class="nota">Historia de ejemplo para probar la estructura · cámbiala en <code>js/historia.js</code> · Teclas: ← → para pasar, B para el marcapáginas</p>
+
+  <!-- Aviso flotante (toast) -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Diálogo: continuar desde el marcapáginas -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h2 class="modal__titulo" id="modal-titulo">Tienes un marcapáginas</h2>
+      <p class="modal__texto" id="modal-texto"></p>
+      <div class="modal__botones">
+        <button class="barra__btn" id="modal-empezar" type="button">Empezar desde el principio</button>
+        <button class="barra__btn barra__btn--principal" id="modal-continuar" type="button">Continuar donde lo dejé</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/estado.js"></script>
+  <script type="module" src="js/historia.js"></script>
+  <script type="module" src="js/marcapaginas.js"></script>
+  <script type="module" src="js/render.js"></script>
 </body>
 </html>

@@ -1,0 +1,197 @@
+/* =============================================================================
+   HISTORIA DEL LIBRO
+   -----------------------------------------------------------------------------
+   Este es el único archivo que necesitas tocar para escribir tu historia.
+   El resto (estado.js, render.js, app.js) es el "motor" del libro.
+
+   ▸ Un PLIEGO es una doble página (izquierda + derecha).
+   ▸ Cada página es una rejilla de 3 columnas × 3 filas. Cada viñeta ocupa
+     "ancho" columnas y "alto" filas (por defecto 1 × 1). Intenta que cada
+     página sume 9 celdas para que no queden huecos.
+   ▸ Un pliego termina de UNA de estas tres formas:
+       siguiente: 'id'          → se pasa de página sin preguntar
+       eleccion: { ... }        → el lector elige por dónde sigue la historia
+       final: { ... }           → fin de ese camino
+
+   VIÑETA
+     {
+       ancho: 2, alto: 1,                    // celdas que ocupa (1–3)
+       escena: 'Descripción de la escena',   // se ve mientras no haya imagen
+       imagen: 'img/cabana.jpg',             // opcional
+       cartela: 'Texto del narrador',        // opcional
+       cartelaAbajo: true,                   // opcional: cartela abajo
+       bocadillos: [                         // opcional
+         { texto: 'Hola', x: 50, y: 40, tipo: 'dialogo' }  // x/y en % · tipo: dialogo | pensamiento | grito
+       ],
+       si: 'marca',        // opcional: solo se ve si el lector tiene esa marca
+       siNo: 'marca',      // opcional: solo se ve si NO la tiene
+     }
+
+   MARCAS (para que las decisiones tengan consecuencias más adelante)
+     alEntrar: { colgante: true }              // en un pliego: se gana al llegar
+     opciones: [{ ..., marcas: { valiente: true } }]   // se gana al elegir
+     opciones: [{ ..., requiere: 'colgante', pista: 'Texto si no la tienes' }]
+     opciones: [{ ..., requiere: 'colgante', oculta: true }]  // ni se muestra sin la marca
+   ============================================================================= */
+
+export const LIBRO = {
+  titulo: 'Crónicas del Invierno Azul',
+  inicio: 'lago-llegada',     // id del primer pliego
+  paginaInicial: 1,          // número de la página izquierda del primer pliego
+  pieIzquierdo: 'Novela Gráfica',
+};
+
+/* -----------------------------------------------------------------------------
+   HISTORIA DE EJEMPLO (sustitúyela por la tuya)
+
+   lago-llegada → lago-orilla ─┬─ Seguir al martín pescador → hielo-centro ─┬─ Correr → cabana-puerta
+                               │                                            └─ Quedarse quieta → final-hielo
+                               └─ Ir hacia la cabaña ──────────────────────────→ cabana-puerta
+   cabana-puerta ─┬─ Llamar a la puerta → final-cabana
+                  └─ Usar el colgante (requiere «colgante») → final-secreto
+   ----------------------------------------------------------------------------- */
+
+export const PLIEGOS = {
+
+  'lago-llegada': {
+    capitulo: 'Capítulo 1',
+    seccion: 'El Lago Helado',
+    izquierda: [
+      { ancho: 2, escena: 'Sendero hacia el puente', cartela: 'El sendero hacia el puente seguía intacto bajo la escarcha.' },
+      { escena: 'Caminante entre árboles desnudos' },
+      { escena: 'Orilla del lago helado' },
+      { ancho: 2, escena: 'Descenso hacia la orilla', bocadillos: [{ texto: 'Nadie ha vuelto desde noviembre.', x: 58, y: 42 }] },
+      { ancho: 3, escena: 'Cabaña entre los pinos, de noche', cartela: 'Solo el farol de la cabaña seguía encendido.', cartelaAbajo: true },
+    ],
+    derecha: [
+      { escena: 'Silueta lejana en la nieve' },
+      { escena: 'Caminante observando el claro' },
+      { escena: 'Reflejo azul sobre el agua' },
+      { ancho: 2, escena: 'De pie frente al lago en calma' },
+      { escena: 'Primer plano: aliento helado', bocadillos: [{ texto: 'Este es el único lugar que sigue pareciendo el de antes.', x: 50, y: 52, tipo: 'pensamiento' }] },
+      { escena: 'Escuchando un trino entre las ramas', bocadillos: [{ texto: '♪', x: 72, y: 32 }] },
+      { escena: 'Alzando la vista hacia el árbol' },
+      { escena: 'Martín pescador posado en la rama' },
+    ],
+    siguiente: 'lago-orilla',
+  },
+
+  'lago-orilla': {
+    capitulo: 'Capítulo 2',
+    seccion: 'El Lago Helado',
+    izquierda: [
+      { ancho: 3, escena: 'El martín pescador levanta el vuelo sobre el hielo', cartela: 'El pájaro voló hacia el centro del lago, donde el hielo brillaba más fino.' },
+      { escena: 'Grietas finas bajo las botas' },
+      { ancho: 2, escena: 'La caminante duda en la orilla', bocadillos: [{ texto: '¿Me estás pidiendo que te siga?', x: 60, y: 46 }] },
+      { ancho: 2, escena: 'Al fondo, el farol de la cabaña' },
+      { escena: 'Mano enguantada sobre el pecho' },
+    ],
+    derecha: [
+      { ancho: 2, alto: 2, escena: 'Plano general: el lago entero, la cabaña a un lado y el pájaro al otro', cartela: 'Dos luces. Dos caminos.' },
+      { escena: 'El pájaro espera sobre un tronco' },
+      { escena: 'El farol parpadea' },
+    ],
+    eleccion: {
+      pregunta: '¿Por dónde sigue la historia?',
+      ancho: 3, alto: 1,
+      opciones: [
+        { texto: 'Seguir al martín pescador sobre el hielo', destino: 'hielo-centro' },
+        { texto: 'Ir hacia la luz de la cabaña', destino: 'cabana-puerta' },
+      ],
+    },
+  },
+
+  'hielo-centro': {
+    capitulo: 'Capítulo 3',
+    seccion: 'El Lago Helado',
+    alEntrar: { colgante: true },   // aquí encuentra el colgante
+    izquierda: [
+      { ancho: 2, escena: 'Pasos sobre el hielo azul', cartela: 'Cada paso sonaba hueco, como una puerta lejana.' },
+      { escena: 'El pájaro picotea el hielo' },
+      { ancho: 3, escena: 'Bajo el hielo, algo brilla', bocadillos: [{ texto: 'Hay algo ahí abajo…', x: 30, y: 52, tipo: 'pensamiento' }] },
+      { escena: 'Rodilla en el hielo' },
+      { ancho: 2, escena: 'Saca del hielo un colgante de plata', cartela: 'Un colgante con forma de pluma.', cartelaAbajo: true },
+    ],
+    derecha: [
+      { ancho: 3, escena: 'Una grieta recorre el lago de lado a lado', bocadillos: [{ texto: '¡CRAC!', x: 50, y: 50, tipo: 'grito' }] },
+      { escena: 'Ojos abiertos de golpe' },
+      { ancho: 2, escena: 'La grieta avanza hacia ella' },
+    ],
+    eleccion: {
+      pregunta: '¿Qué hace?',
+      opciones: [
+        { texto: 'Correr hacia la cabaña', destino: 'cabana-puerta', marcas: { huyoDelHielo: true } },
+        { texto: 'Quedarse quieta y esperar', destino: 'final-hielo' },
+      ],
+    },
+  },
+
+  'cabana-puerta': {
+    capitulo: 'Capítulo 3',
+    seccion: 'La Cabaña',
+    izquierda: [
+      { ancho: 3, escena: 'La cabaña entre los pinos, el farol encendido', cartela: 'De cerca, la cabaña parecía más vieja que el propio bosque.' },
+      // Estas dos viñetas son alternativas: solo se ve una según lo que hizo el lector
+      { ancho: 2, si: 'huyoDelHielo', escena: 'Botas empapadas, respiración agitada', bocadillos: [{ texto: 'Por poco…', x: 62, y: 45 }] },
+      { ancho: 2, siNo: 'huyoDelHielo', escena: 'Llega caminando despacio por la nieve' },
+      { escena: 'Huellas que no son suyas' },
+      { ancho: 3, escena: 'La puerta: madera oscura y escarcha' },
+    ],
+    derecha: [
+      { ancho: 2, si: 'colgante', escena: 'El colgante brilla en su mano', cartela: 'La pluma de plata se había vuelto tibia.' },
+      { ancho: 2, siNo: 'colgante', escena: 'Una cerradura cubierta de hielo', cartela: 'En la cerradura había grabada una pluma.' },
+      { escena: 'El farol, visto desde abajo' },
+      { ancho: 3, escena: 'Una sombra se mueve detrás de la ventana', bocadillos: [{ texto: '¿Quién anda ahí?', x: 66, y: 42 }] },
+    ],
+    eleccion: {
+      pregunta: '¿Cómo entra en la cabaña?',
+      opciones: [
+        { texto: 'Llamar a la puerta', destino: 'final-cabana' },
+        { texto: 'Acercar el colgante a la cerradura', destino: 'final-secreto', requiere: 'colgante', pista: 'Necesitas algo que está en el centro del lago.' },
+      ],
+    },
+  },
+
+  'final-hielo': {
+    capitulo: 'Capítulo 4',
+    seccion: 'El Lago Helado',
+    izquierda: [
+      { ancho: 3, alto: 2, escena: 'El hielo se abre en silencio alrededor de ella', cartela: 'Se quedó quieta. El lago decidió por ella.' },
+      { ancho: 3, escena: 'El martín pescador se aleja volando' },
+    ],
+    derecha: [
+      { ancho: 3, alto: 2, escena: 'Plano final: el lago vacío al amanecer' },
+    ],
+    final: { titulo: 'Fin', texto: 'Final 1 de 3 · «El lago en calma»' },
+  },
+
+  'final-cabana': {
+    capitulo: 'Capítulo 4',
+    seccion: 'La Cabaña',
+    izquierda: [
+      { ancho: 2, escena: 'La puerta se abre con un crujido' },
+      { escena: 'Un anciano con un farol' },
+      { ancho: 3, escena: 'Interior cálido, chimenea encendida', bocadillos: [{ texto: 'Llevaba todo el invierno esperando a alguien.', x: 50, y: 42 }] },
+      { ancho: 3, escena: 'Dos tazas humeantes sobre la mesa' },
+    ],
+    derecha: [
+      { ancho: 3, alto: 2, escena: 'Ventana con nieve cayendo; dentro, dos siluetas', cartela: 'Aquella noche, por fin, alguien escuchó la historia del lago.' },
+    ],
+    final: { titulo: 'Fin', texto: 'Final 2 de 3 · «La cabaña encendida»' },
+  },
+
+  'final-secreto': {
+    capitulo: 'Capítulo V',
+    seccion: 'La Cabaña',
+    izquierda: [
+      { ancho: 3, escena: 'La cerradura se funde como nieve al sol', cartela: 'El hielo de la cerradura se deshizo al tocar la pluma.' },
+      { ancho: 2, escena: 'Dentro: cientos de plumas de plata colgadas del techo' },
+      { escena: 'El martín pescador entra por la ventana' },
+      { ancho: 3, escena: 'Las plumas brillan todas a la vez' },
+    ],
+    derecha: [
+      { ancho: 3, alto: 2, escena: 'Plano final: la cabaña ilumina todo el lago de azul', bocadillos: [{ texto: 'Así que este era el camino de vuelta.', x: 50, y: 72, tipo: 'pensamiento' }] },
+    ],
+    final: { titulo: 'Fin', texto: 'Final secreto · «La pluma de plata»' },
+  },
+};

@@ -1,0 +1,138 @@
+/* =============================================================================
+   RENDER: convierte los datos de un pliego en HTML
+   -----------------------------------------------------------------------------
+   Todo el texto de la historia se inserta con textContent (nunca innerHTML),
+   así un texto con "<" o comillas no rompe la página.
+   ============================================================================= */
+
+import { LIBRO } from './historia.js';
+import { cumple } from './estado.js';
+
+function crear(etiqueta, clase, texto) {
+  const el = document.createElement(etiqueta);
+  if (clase) el.className = clase;
+  if (texto != null) el.textContent = texto;
+  return el;
+}
+
+function ocupar(el, ancho = 1, alto = 1) {
+  el.style.gridColumn = `span ${ancho}`;
+  el.style.gridRow = `span ${alto}`;
+}
+
+const esVisible = (vineta, marcas) =>
+  (!vineta.si || cumple(vineta.si, marcas)) && (!vineta.siNo || !cumple(vineta.siNo, marcas));
+
+/* ---------- Piezas ---------- */
+
+function crearVineta(v) {
+  const figura = crear('figure', 'vineta');
+  ocupar(figura, v.ancho, v.alto);
+  if (v.escena) figura.setAttribute('aria-label', v.escena);
+
+  if (v.imagen) {
+    const img = crear('img', 'vineta__img');
+    img.src = v.imagen;
+    img.alt = v.escena ?? '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    figura.append(img);
+  } else {
+    figura.append(crear('span', 'vineta__escena', v.escena ?? ''));
+  }
+
+  if (v.cartela) {
+    figura.append(crear('p', v.cartelaAbajo ? 'cartela cartela--abajo' : 'cartela', v.cartela));
+  }
+
+  for (const b of v.bocadillos ?? []) {
+    const bocadillo = crear('p', `bocadillo bocadillo--${b.tipo ?? 'dialogo'}`, b.texto);
+    bocadillo.style.left = `${b.x ?? 50}%`;
+    bocadillo.style.top = `${b.y ?? 50}%`;
+    figura.append(bocadillo);
+  }
+  return figura;
+}
+
+function crearEleccion(eleccion, { marcas, elegida, acciones }) {
+  const caja = crear('div', 'eleccion');
+  ocupar(caja, eleccion.ancho ?? 3, eleccion.alto ?? 1);
+  caja.append(crear('p', 'eleccion__pregunta', eleccion.pregunta ?? '¿Por dónde sigue la historia?'));
+
+  const lista = crear('div', 'eleccion__opciones');
+  eleccion.opciones.forEach((opcion, i) => {
+    const disponible = !opcion.requiere || cumple(opcion.requiere, marcas);
+    if (!disponible && opcion.oculta) return;
+
+    const boton = crear('button', 'opcion');
+    boton.type = 'button';
+    boton.append(crear('span', 'opcion__texto', opcion.texto));
+    if (!disponible) {
+      boton.disabled = true;
+      boton.classList.add('opcion--bloqueada');
+      if (opcion.pista) boton.append(crear('span', 'opcion__pista', opcion.pista));
+    }
+    if (elegida === i) {
+      boton.classList.add('opcion--elegida');
+      boton.setAttribute('aria-pressed', 'true');
+    }
+    boton.addEventListener('click', () => acciones.elegir(i));
+    lista.append(boton);
+  });
+
+  caja.append(lista);
+  return caja;
+}
+
+function crearFinal(final, { hayEleccionPrevia, acciones }) {
+  const caja = crear('div', 'final');
+  ocupar(caja, final.ancho ?? 3, final.alto ?? 1);
+  caja.append(crear('p', 'final__titulo', final.titulo ?? 'Fin'));
+  if (final.texto) caja.append(crear('p', 'final__texto', final.texto));
+
+  const botones = crear('div', 'final__botones');
+  if (hayEleccionPrevia) {
+    const otro = crear('button', null, 'Probar otro camino');
+    otro.type = 'button';
+    otro.addEventListener('click', acciones.otroCamino);
+    botones.append(otro);
+  }
+  const inicio = crear('button', null, 'Volver a empezar');
+  inicio.type = 'button';
+  inicio.addEventListener('click', acciones.reiniciar);
+  botones.append(inicio);
+
+  caja.append(botones);
+  return caja;
+}
+
+function crearPie(lado, numero, texto) {
+  const pie = crear('footer', 'pagina__pie');
+  const num = crear('span', 'pagina__numero', String(numero));
+  const txt = crear('span', 'pagina__texto', texto ?? '');
+  if (lado === 'izq') pie.append(num, txt);
+  else pie.append(txt, num);
+  return pie;
+}
+
+/* ---------- Página completa ---------- */
+
+/**
+ * Pinta una página (izquierda o derecha) dentro de "contenedor".
+ * ctx = { pliego, marcas, elegida, hayEleccionPrevia, numero, acciones }
+ */
+export function pintarPagina(contenedor, lado, ctx) {
+  const { pliego, marcas, numero } = ctx;
+  const vinetas = pliego[lado === 'izq' ? 'izquierda' : 'derecha'] ?? [];
+
+  const hijos = vinetas.filter((v) => esVisible(v, marcas)).map(crearVineta);
+
+  // La elección o el final siempre van en la página derecha, al final de la rejilla
+  if (lado === 'der') {
+    if (pliego.eleccion) hijos.push(crearEleccion(pliego.eleccion, ctx));
+    else if (pliego.final) hijos.push(crearFinal(pliego.final, ctx));
+  }
+
+  hijos.push(crearPie(lado, numero, lado === 'izq' ? LIBRO.pieIzquierdo : pliego.seccion));
+  contenedor.replaceChildren(...hijos);
+}

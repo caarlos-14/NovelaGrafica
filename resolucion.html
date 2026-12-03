@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso de Resolución</title>
+    <link rel="icon" type="image/png" href="imagenes/_123049.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Paleta: Space Indigo · Alabaster Grey · Air Force Blue */
+            --indigo: #1B1B3A;
+            --alabastro: #D3D4D9;
+            --azul: #4B88A2;
+            --tinta: #1B1B3A;
+            --gris: #55566F;
+            --linea: #D3D4D9;
+            --suave: #F1F2F5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 2rem 1rem;
+            background: var(--alabastro);
+            color: var(--tinta);
+            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        /* Hoja tipo PDF */
+        .hoja {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 1.5rem;
+            padding: 20mm 18mm;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(27, 27, 58, .25);
+        }
+
+        .portada {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #FFFFFF;
+            background: linear-gradient(160deg, var(--indigo), #2E5A72);
+        }
+
+        .portada h1 {
+            font-size: clamp(2.2rem, 7vw, 3.4rem);
+            line-height: 1.05;
+            margin: .5rem 0 1rem;
+        }
+
+        .portada p {
+            color: var(--alabastro);
+        }
+
+        .ante {
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--azul);
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            margin: .2rem 0 1.5rem;
+        }
+
+        h2 .n {
+            color: var(--azul);
+            margin-right: .4rem;
+        }
+
+        /* Paso = prompt de IA + resultado */
+        .paso {
+            border: 1px solid var(--linea);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            break-inside: avoid;
+        }
+
+        .paso h3 {
+            margin: 0 0 .4rem;
+            font-size: 1.05rem;
+        }
+
+        .paso>p {
+            margin: 0 0 1rem;
+            color: var(--gris);
+        }
+
+        .par {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .par figure {
+            margin: 0;
+        }
+
+        .par img {
+            width: 100%;
+            display: block;
+            border: 1px solid var(--linea);
+            border-radius: 8px;
+            background: var(--suave);
+        }
+
+        .par figcaption {
+            margin-top: .4rem;
+            font-size: .8rem;
+            color: var(--gris);
+            text-align: center;
+        }
+
+        .etiq {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            font-size: .7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            padding: .15rem .55rem;
+            border-radius: 999px;
+            margin-bottom: .4rem;
+        }
+
+        .etiq.prompt {
+            background: #E4E5EC;
+            color: var(--indigo);
+        }
+
+        .etiq.resultado {
+            background: #E3EEF3;
+            color: var(--azul);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            .hoja {
+                min-height: auto;
+                padding: 2rem 1.2rem;
+                margin: 0;
+                box-shadow: none;
+                border-bottom: 8px solid var(--alabastro);
+            }
+
+            .par {
+                grid-template-columns: 1fr;
+            }
+
+            /* en móvil, resultado debajo del prompt */
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .hoja {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+
+            .par img {
+                max-height: 100mm;
+                object-fit: contain;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== PORTADA ===== -->
+    <section class="hoja portada">
+        <span class="ante">Memoria del proyecto</span>
+        <h1>Proceso de Resolución</h1>
+        <p>Carlos Sánchez García · 2.º DAM · 2026/2027</p>
+    </section>
+
+        <section class="hoja">
+            <span class="ante">Página</span>
+            <h2><span class="n">1</span>Colores y Tipografías</h2>
+            <div class="paso">
+                <h3>Estructura de la Aplicación</h3>
+                <div class="par">
+                <figure>
+                    <span class="etiq prompt"><i class="bi bi-stars"></i> Prompt IA</span>
+                    <img src="/Imagenes/IA/PromptIAEstructura.png" alt="Prompt">
+                    <figcaption>Aqui le pido que me realize la estructura de la app en base al diseño que me aporta le herramienta de stitch agregandole un marcapáginas.
+                    </figcaption>
+                </figure>
+                    <figure>
+                        <span class="etiq prompt"><i class="bi bi-stars"></i> Colores</span>
+                        <img src="Imagenes/ColoresNovela.png" alt="Colores">
+                        <figcaption>Utilice para elegir los colores de la app una página web que me recomendó esos colores y para realizar el diseño de la aplicación le mande un prompt a stitch, para que me diera ideas y mediante secciones lo fui adaptando con los colores y disposición que yo quería.
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <span class="etiq prompt"><i class="bi bi-stars"></i> Stitch</span>
+                            <img src="Imagenes/IA/promptStitch.png" alt="Stitch">
+                            <img src="Imagenes/IA/ResultadoEstructuraAntesRevision.png" alt="Stitch">
+                        <figcaption> Boceto hecho en stitch para tener la estructura y funcionalidades principales de la app.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+                           
+
+    <!-- ===== 2. NAVBAR ===== -->
+    <section class="hoja">
+        <span class="ante">Modificacion de Partes</span>
+        <h2><span class="n">2</span>Navbar</h2>
+
+        <!-- ▼▼▼ BLOQUE PASO: copia desde aquí... ▼▼▼ -->
+        <div class="paso">
+            <h3>Navbar</h3>
+            <p>El menú de navegacion</p>
+            <div class="par">
+                <figure>
+                    <span class="etiq prompt"><i class="bi bi-stars"></i> Prompt IA</span>
+                    <img src="imagenes/explicacion/IA/claroYscuroprompt.png" alt="Prompt">
+                    <figcaption>En los prompt le pido como hacer el modo claro y oscuro y además para que me ponga el icono
+                        de la hamburguesa para hacerlo responsive y multiplataforma.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <span class="etiq resultado"><i class="bi bi-check-circle"></i> Resultado</span>
+                    <img src="imagenes/explicacion/navbarClaro.png" alt="Resultado">
+                    <figcaption>Navbar claro y oscuro pinchando un botón y con el icono de hamburguesa para adaptar el contenido a todas las páginas</figcaption>
+                </figure>
+                <figure>
+                    <span class="etiq prompt"><i class="bi bi-stars"></i> Anotación</span>
+                    
+                                
+                    <figcaption>Código para marcar un subrayado en el enlace de la página actual.
+                    </figcaption>
+                    </figure>
+            </div>
+        </div>
+        <!-- ▲▲▲ ...hasta aquí ▲▲▲ -->
+    </section>
+</body>
+</html>
