@@ -35,7 +35,7 @@
    ============================================================================= */
 
 export const LIBRO = {
-  titulo: 'Crónicas del Invierno Azul',
+  titulo: 'La Dueña y el Gato',
   inicio: 'lago-llegada',     // id del primer pliego
   paginaInicial: 1,          // número de la página izquierda del primer pliego
   pieIzquierdo: 'Novela Gráfica',
@@ -55,19 +55,21 @@ export const PLIEGOS = {
 
   'lago-llegada': {
     capitulo: 'Capítulo 1',
-    seccion: 'El Lago Helado',
+    seccion: 'El Amor Incondicional',
     izquierda: [
-      { ancho: 2, escena: 'Sendero hacia el puente', cartela: 'El sendero hacia el puente seguía intacto bajo la escarcha.' },
-      { escena: 'Caminante entre árboles desnudos' },
-      { escena: 'Orilla del lago helado' },
-      { ancho: 2, escena: 'Descenso hacia la orilla', bocadillos: [{ texto: 'Nadie ha vuelto desde noviembre.', x: 58, y: 42 }] },
-      { ancho: 3, escena: 'Cabaña entre los pinos, de noche', cartela: 'Solo el farol de la cabaña seguía encendido.', cartelaAbajo: true },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/amanacer.jpeg', cartela: 'Amanece una bonita mañana en casa de Manuela y su gato!' },
+      {imagen:'Imagenes/NovelaImagenes/levantarse.webp' },
+      {imagen:'Imagenes/NovelaImagenes/desayunar.webp' },
+      { ancho: 2, bocadillos: [{ texto: '¿Qué hacemos hoy?', x: 58, y: 12 },
+        {texto: 'Miiiaaaauuuu!', x: 78, y: 42}
+      ],imagen:'Imagenes/NovelaImagenes/planear.webp' },
+      { ancho: 3, cartela: 'Manuela decidio salir a dar una vuelta con Michi para apovechar el día',imagen:'Imagenes/NovelaImagenes/salir.webp', cartelaAbajo: true },
     ],
     derecha: [
-      { escena: 'Silueta lejana en la nieve' },
-      { escena: 'Caminante observando el claro' },
-      { escena: 'Reflejo azul sobre el agua' },
-      { ancho: 2, escena: 'De pie frente al lago en calma' },
+      { imagen:'Imagenes/NovelaImagenes/paseo.webp' },
+      { imagen:'Imagenes/NovelaImagenes/cordones.webp', bocadillos: [{ texto: 'Vaya... Se me desató el cordón', x: 62, y: 12 }] },
+      { imagen:'Imagenes/NovelaImagenes/BuenaFe.webp', bocadillos: [{ texto: 'Qué buen amigo eres Michi!', x: 62, y: 12 }] },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/parque.webp' },
       { escena: 'Primer plano: aliento helado', bocadillos: [{ texto: 'Este es el único lugar que sigue pareciendo el de antes.', x: 50, y: 52, tipo: 'pensamiento' }] },
       { escena: 'Escuchando un trino entre las ramas', bocadillos: [{ texto: '♪', x: 72, y: 32 }] },
       { escena: 'Alzando la vista hacia el árbol' },
