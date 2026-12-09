@@ -29,6 +29,8 @@ function crearVineta(v) {
   const figura = crear('figure', 'vineta');
   ocupar(figura, v.ancho, v.alto);
   if (v.escena) figura.setAttribute('aria-label', v.escena);
+  figura.tabIndex = 0;                       // se puede abrir con el teclado (Enter)
+  figura.title = 'Ampliar viñeta';
 
   if (v.imagen) {
     const img = crear('img', 'vineta__img');
@@ -49,6 +51,7 @@ function crearVineta(v) {
     const bocadillo = crear('p', `bocadillo bocadillo--${b.tipo ?? 'dialogo'}`, b.texto);
     bocadillo.style.left = `${b.x ?? 50}%`;
     bocadillo.style.top = `${b.y ?? 50}%`;
+    if (b.tamano) bocadillo.style.setProperty('--escala', b.tamano);
     figura.append(bocadillo);
   }
   return figura;
@@ -135,4 +138,23 @@ export function pintarPagina(contenedor, lado, ctx) {
 
   hijos.push(crearPie(lado, numero, lado === 'izq' ? LIBRO.pieIzquierdo : pliego.seccion));
   contenedor.replaceChildren(...hijos);
+}
+
+/* ---------- Que ningún bocadillo se salga de su viñeta ---------- */
+
+/** Mueve los bocadillos que se salen por un borde hasta que quepan dentro. */
+export function encajarBocadillos(raiz) {
+  const margen = 4;
+  for (const bocadillo of raiz.querySelectorAll('.bocadillo')) {
+    bocadillo.style.translate = '';                      // vuelve a la posición x/y original
+    const v = bocadillo.parentElement.getBoundingClientRect();
+    const b = bocadillo.getBoundingClientRect();
+    if (!v.width || !b.width) continue;                  // aún no está en pantalla
+    let dx = 0, dy = 0;
+    if (b.right > v.right - margen) dx = v.right - margen - b.right;
+    if (b.left + dx < v.left + margen) dx = v.left + margen - b.left;
+    if (b.bottom > v.bottom - margen) dy = v.bottom - margen - b.bottom;
+    if (b.top + dy < v.top + margen) dy = v.top + margen - b.top;
+    if (dx || dy) bocadillo.style.translate = `${Math.round(dx)}px ${Math.round(dy)}px`;
+  }
 }

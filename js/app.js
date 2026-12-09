@@ -5,7 +5,7 @@
 import { LIBRO, PLIEGOS } from './historia.js';
 import * as Estado from './estado.js';
 import * as Marca from './marcapaginas.js';
-import { pintarPagina } from './render.js';
+import { pintarPagina, encajarBocadillos } from './render.js';
 
 const $ = (id) => document.getElementById(id);
 const dom = {
@@ -58,6 +58,7 @@ function pintar(contenedor, lado) {
     numero: lado === 'izq' ? izq : der,
     acciones,
   });
+  encajarBocadillos(contenedor);
 }
 
 function actualizarInterfaz() {
@@ -215,6 +216,110 @@ function cerrarModal() {
   dom.modal.hidden = true;
 }
 
+/* ---------- Visor: ampliar una viñeta al hacer clic ---------- */
+
+// El HTML del visor se crea aquí para no tener que tocar index.html
+const visor = document.createElement('div');
+visor.className = 'visor';
+visor.hidden = true;
+visor.innerHTML = `
+  <div class="visor__caja" role="dialog" aria-modal="true" aria-label="Viñeta ampliada">
+    <div class="visor__marco"></div>
+    <div class="visor__barra">
+      <button class="visor__btn" type="button" data-accion="anterior" aria-label="Viñeta anterior">‹</button>
+      <span class="visor__contador"></span>
+      <button class="visor__btn" type="button" data-accion="siguiente" aria-label="Viñeta siguiente">›</button>
+      <button class="visor__btn" type="button" data-accion="texto" aria-pressed="false">Ocultar texto (T)</button>
+      <button class="visor__btn" type="button" data-accion="cerrar">Cerrar ✕</button>
+    </div>
+  </div>`;
+document.body.append(visor);
+const visorMarco = visor.querySelector('.visor__marco');
+const visorContador = visor.querySelector('.visor__contador');
+const visorBoton = (accion) => visor.querySelector(`[data-accion="${accion}"]`);
+
+let visorLista = [];
+let visorIndice = 0;
+let visorSinTexto = false;
+
+function abrirVisor(figura) {
+  // Todas las viñetas del pliego abierto, en orden de lectura
+  visorLista = [...dom.izq.querySelectorAll('.vineta'), ...dom.der.querySelectorAll('.vineta')];
+  visorIndice = Math.max(0, visorLista.indexOf(figura));
+  visor.hidden = false;
+  mostrarVinetaVisor();
+  visorBoton('cerrar').focus();
+}
+
+function mostrarVinetaVisor() {
+  const original = visorLista[visorIndice];
+  const { width, height } = original.getBoundingClientRect();
+  const copia = original.cloneNode(true);
+  copia.removeAttribute('tabindex');
+  copia.removeAttribute('title');
+  copia.style.gridColumn = '';
+  copia.style.gridRow = '';
+  visorMarco.style.setProperty('--ratio', width && height ? width / height : 1.5);
+  visorMarco.replaceChildren(copia);
+  encajarBocadillos(visorMarco);
+  visorContador.textContent = `${visorIndice + 1} / ${visorLista.length}`;
+  visorBoton('anterior').disabled = visorIndice === 0;
+  visorBoton('siguiente').disabled = visorIndice === visorLista.length - 1;
+}
+
+function moverVisor(paso) {
+  const nuevo = visorIndice + paso;
+  if (nuevo < 0 || nuevo >= visorLista.length) return;
+  visorIndice = nuevo;
+  mostrarVinetaVisor();
+}
+
+function alternarTextoVisor() {
+  visorSinTexto = !visorSinTexto;
+  visor.classList.toggle('visor--sin-texto', visorSinTexto);
+  visorBoton('texto').setAttribute('aria-pressed', String(visorSinTexto));
+  visorBoton('texto').textContent = visorSinTexto ? 'Mostrar texto (T)' : 'Ocultar texto (T)';
+  if (!visorSinTexto) encajarBocadillos(visorMarco);
+}
+
+function cerrarVisor() {
+  const original = visorLista[visorIndice];
+  visor.hidden = true;
+  visorMarco.replaceChildren();
+  original?.focus({ preventScroll: true });
+}
+
+visor.addEventListener('click', (ev) => {
+  if (ev.target === visor) return cerrarVisor();          // clic fuera de la viñeta
+  const accion = ev.target.closest('[data-accion]')?.dataset.accion;
+  if (accion === 'anterior') moverVisor(-1);
+  else if (accion === 'siguiente') moverVisor(1);
+  else if (accion === 'texto') alternarTextoVisor();
+  else if (accion === 'cerrar') cerrarVisor();
+});
+
+// Deslizar el dedo dentro del visor pasa de viñeta
+let toqueVisorX = null;
+visor.addEventListener('touchstart', (ev) => { toqueVisorX = ev.changedTouches[0].clientX; }, { passive: true });
+visor.addEventListener('touchend', (ev) => {
+  if (toqueVisorX === null) return;
+  const dx = ev.changedTouches[0].clientX - toqueVisorX;
+  toqueVisorX = null;
+  if (Math.abs(dx) > 50) moverVisor(dx < 0 ? 1 : -1);
+});
+
+// Abrir con clic o con Enter sobre una viñeta de las páginas
+dom.libro.addEventListener('click', (ev) => {
+  const figura = ev.target.closest('.vineta');
+  if (figura && figura.closest('#pagina-izq, #pagina-der')) abrirVisor(figura);
+});
+dom.libro.addEventListener('keydown', (ev) => {
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList?.contains('vineta')) {
+    ev.preventDefault();
+    abrirVisor(ev.target);
+  }
+});
+
 /* ---------- Eventos ---------- */
 
 dom.btnSiguiente.addEventListener('click', siguiente);
@@ -228,6 +333,13 @@ dom.modalContinuar.addEventListener('click', () => { cerrarModal(); irAMarca(); 
 dom.modalEmpezar.addEventListener('click', cerrarModal);
 
 document.addEventListener('keydown', (ev) => {
+  if (!visor.hidden) {
+    if (ev.key === 'Escape') cerrarVisor();
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); moverVisor(1); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); moverVisor(-1); }
+    else if (ev.key === 't' || ev.key === 'T') alternarTextoVisor();
+    return;
+  }
   if (!dom.modal.hidden) {
     if (ev.key === 'Escape') cerrarModal();
     return;
@@ -254,6 +366,19 @@ Estado.validarHistoria();
 dom.titulo.textContent = LIBRO.titulo;
 document.title = LIBRO.titulo;
 render();
+
+// Recolocar bocadillos cuando cambia el tamaño de la ventana o terminan de cargar las fuentes
+let temporizadorResize = null;
+const recolocar = () => {
+  encajarBocadillos(dom.izq);
+  encajarBocadillos(dom.der);
+  if (!visor.hidden) encajarBocadillos(visorMarco);
+};
+window.addEventListener('resize', () => {
+  clearTimeout(temporizadorResize);
+  temporizadorResize = setTimeout(recolocar, 120);
+});
+document.fonts?.ready.then(recolocar);
 
 const guardada = Marca.leer();
 if (guardada && !Marca.estaEn(guardada, estado)) ofrecerContinuar(guardada);
