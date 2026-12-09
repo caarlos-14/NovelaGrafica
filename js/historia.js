@@ -89,46 +89,45 @@ export const PLIEGOS = {
       { imagen:'Imagenes/NovelaImagenes/costoArregloCoche.webp'},
     ],
     derecha: [
-      { ancho: 2, alto: 2, escena: 'Plano general: el lago entero, la cabaña a un lado y el pájaro al otro', cartela: 'Dos luces. Dos caminos.' },
-      { escena: 'El pájaro espera sobre un tronco' },
-      { escena: 'El farol parpadea' },
+      { alto:2,imagen:'Imagenes/NovelaImagenes/pensandoArreglo.webp'   },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/concursoFelino.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/posibleTrabajo.webp' },
     ],
     eleccion: {
       pregunta: '¿Por dónde sigue la historia?',
       ancho: 3, alto: 1,
       opciones: [
-        { texto: 'Seguir al martín pescador sobre el hielo', destino: 'hielo-centro' },
-        { texto: 'Ir hacia la luz de la cabaña', destino: 'cabana-puerta' },
+        { texto: 'Participar en el concurso', destino: 'concurso-felino' },
+        { texto: 'Ir con Kevin para intentar conseguir el puesto de gerente', destino: 'trabajo-gerente' },
       ],
     },
   },
 
-  'hielo-centro': {
+  'trabajo-gerente': {
     capitulo: 'Capítulo 3',
-    seccion: 'El Lago Helado',
-    alEntrar: { colgante: true },   // aquí encuentra el colgante
+    seccion: 'La Oportunidad',
     izquierda: [
-      { ancho: 2, escena: 'Pasos sobre el hielo azul', cartela: 'Cada paso sonaba hueco, como una puerta lejana.' },
-      { escena: 'El pájaro picotea el hielo' },
-      { ancho: 3, escena: 'Bajo el hielo, algo brilla', bocadillos: [{ texto: 'Hay algo ahí abajo…', x: 30, y: 52, tipo: 'pensamiento' }] },
-      { escena: 'Rodilla en el hielo' },
-      { ancho: 2, escena: 'Saca del hielo un colgante de plata', cartela: 'Un colgante con forma de pluma.', cartelaAbajo: true },
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/mensajeQuedada.webp' },
+      { imagen:'Imagenes/NovelaImagenes/maleta.webp' },
+      { ancho: 3,imagen:'Imagenes/NovelaImagenes/dormir.webp' },
+      { imagen:'Imagenes/NovelaImagenes/caminoAeropuerto.webp' },
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/viajeItalia.webp'},
     ],
     derecha: [
-      { ancho: 3, escena: 'Una grieta recorre el lago de lado a lado', bocadillos: [{ texto: '¡CRAC!', x: 50, y: 50, tipo: 'grito' }] },
-      { escena: 'Ojos abiertos de golpe' },
-      { ancho: 2, escena: 'La grieta avanza hacia ella' },
+      { ancho: 3, imagen:'Imagenes/NovelaImagenes/Viajando.webp'},
+      { imagen:'Imagenes/NovelaImagenes/Italia.webp' },
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/DecisionEstancia.webp' },
     ],
     eleccion: {
       pregunta: '¿Qué hace?',
       opciones: [
-        { texto: 'Correr hacia la cabaña', destino: 'cabana-puerta', marcas: { huyoDelHielo: true } },
-        { texto: 'Quedarse quieta y esperar', destino: 'final-hielo' },
+        { texto: 'Estancia con Kevin', destino: 'estancia-italia'},
+        { texto: 'Estancia sola', destino: 'estancia-sola'},
       ],
     },
   },
 
-  'cabana-puerta': {
+  'concurso-felino': {
     capitulo: 'Capítulo 3',
     seccion: 'La Cabaña',
     izquierda: [
@@ -154,20 +153,67 @@ export const PLIEGOS = {
     },
   },
 
-  'final-hielo': {
+    'estancia-italia': {
     capitulo: 'Capítulo 4',
-    seccion: 'El Lago Helado',
+    seccion: 'El trabajo',
     izquierda: [
-      { ancho: 3, alto: 2, escena: 'El hielo se abre en silencio alrededor de ella', cartela: 'Se quedó quieta. El lago decidió por ella.' },
-      { ancho: 3, escena: 'El martín pescador se aleja volando' },
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/taxi.webp' },
+      { imagen:'Imagenes/NovelaImagenes/vistasTaxi.webp' },
+      { ancho: 3,imagen:'Imagenes/NovelaImagenes/estanciaConjunta.webp' },
+      { imagen:'Imagenes/NovelaImagenes/checkinRoma.webp' },
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/habitacionRoma.webp'},
     ],
     derecha: [
-      { ancho: 3, alto: 2, escena: 'Plano final: el lago vacío al amanecer' },
+      { ancho: 3, imagen:'Imagenes/NovelaImagenes/preparandosePrueba.webp'},
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/entrenamiento.webp' },
+      { imagen:'Imagenes/NovelaImagenes/comidaprePruebas.webp' },
     ],
-    final: { titulo: 'Fin', texto: 'Final 1 de 3 · «El lago en calma»' },
+    eleccion: {
+      pregunta: 'Descrube el final!',
+      opciones: [
+        { texto: 'Pruebas de Acceso', destino: 'final-italia'},
+      ],
+    },
   },
 
-  'final-cabana': {
+    'estancia-sola': {
+    capitulo: 'Capítulo 4',
+    seccion: 'El trabajo',
+    izquierda: [
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/caminoManuela.webp' },
+      { imagen:'Imagenes/NovelaImagenes/hotelManuela.webp' },
+      { ancho: 3,imagen:'Imagenes/NovelaImagenes/checinManuela.webp' },
+      { imagen:'Imagenes/NovelaImagenes/habitacionManuela.webp' },
+      { ancho: 2, imagen:'Imagenes/NovelaImagenes/ManuelaGerente.webp'},
+    ],
+    derecha: [
+      { ancho: 3, imagen:'Imagenes/NovelaImagenes/caminoPruebas.webp'},
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/entrenamiento.webp' },
+      { imagen:'Imagenes/NovelaImagenes/comidaprePruebas.webp' },
+    ],
+    eleccion: {
+      pregunta: 'Descrube el final!',
+      opciones: [
+        { texto: 'Pruebas de Acceso', destino: 'final-italia'},
+      ],
+    },
+  },
+
+  'final-italia': {
+    capitulo: 'Capítulo 5',
+    seccion: 'El Lago Helado',
+    izquierda: [
+      { ancho: 3, alto: 2,imagen:'Imagenes/NovelaImagenes/pruebasGerente.webp' },
+      { ancho: 3, imagen:'Imagenes/NovelaImagenes/pruebasKevin.webp' },
+    ],
+    derecha: [
+      { ancho: 3,imagen:'Imagenes/NovelaImagenes/confirmacion.webp' },
+      { ancho: 3,imagen:'Imagenes/NovelaImagenes/notificacion.webp' }
+    ],
+    final: { titulo: 'Fin', texto: 'Final 1 de 3 · «Las Pruebas de Acceso»' },
+  },
+
+  'final-concurso': {
     capitulo: 'Capítulo 4',
     seccion: 'La Cabaña',
     izquierda: [
