@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .cabecera__titulos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
 .cabecera__titulo { margin: 0; font: 700 clamp(38px, 4.4vw, 52px)/1 var(--fuente-titulo); }
-.cabecera__capitulo { margin: 0; font: 700 clamp(24px, 2.4vw, 30px)/1 var(--fuente-titulo); color: var(--azul); }
+.cabecera__capitulo { margin: 0; font: 700 clamp(24px, 2.4vw, 30px)/1;font-weight: bold; color: var(--azul); }
 .cabecera__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 .boton-texto {

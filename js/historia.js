@@ -79,7 +79,7 @@ export const PLIEGOS = {
 
   'el-viaje': {
     capitulo: 'Capítulo 2',
-    seccion: 'El Viaje',
+    seccion: 'La Decisión',
     izquierda: [
       { ancho: 2, imagen:'Imagenes/NovelaImagenes/invitacionViaje.webp' },
       { imagen:'Imagenes/NovelaImagenes/PensandoManuela.webp' },
@@ -95,7 +95,6 @@ export const PLIEGOS = {
     ],
     eleccion: {
       pregunta: '¿Por dónde sigue la historia?',
-      ancho: 3, alto: 1,
       opciones: [
         { texto: 'Participar en el concurso', destino: 'concurso-felino' },
         { texto: 'Ir con Kevin para intentar conseguir el puesto de gerente', destino: 'trabajo-gerente' },
@@ -129,26 +128,48 @@ export const PLIEGOS = {
 
   'concurso-felino': {
     capitulo: 'Capítulo 3',
-    seccion: 'La Cabaña',
+    seccion: 'La Inscripción',
     izquierda: [
-      { ancho: 3, escena: 'La cabaña entre los pinos, el farol encendido', cartela: 'De cerca, la cabaña parecía más vieja que el propio bosque.' },
-      // Estas dos viñetas son alternativas: solo se ve una según lo que hizo el lector
-      { ancho: 2, si: 'huyoDelHielo', escena: 'Botas empapadas, respiración agitada', bocadillos: [{ texto: 'Por poco…', x: 62, y: 45 }] },
-      { ancho: 2, siNo: 'huyoDelHielo', escena: 'Llega caminando despacio por la nieve' },
-      { escena: 'Huellas que no son suyas' },
-      { ancho: 3, escena: 'La puerta: madera oscura y escarcha' },
+      { imagen:'Imagenes/NovelaImagenes/emocionConcurso.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/esperanzaConcurso.webp' },
+      { imagen:'Imagenes/NovelaImagenes/inscripcionConcurso.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/imprimiendoFormulario.webp' },
+      { imagen:'Imagenes/NovelaImagenes/lugarConcurso.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/concursoFila.webp' }
     ],
     derecha: [
-      { ancho: 2, si: 'colgante', escena: 'El colgante brilla en su mano', cartela: 'La pluma de plata se había vuelto tibia.' },
-      { ancho: 2, siNo: 'colgante', escena: 'Una cerradura cubierta de hielo', cartela: 'En la cerradura había grabada una pluma.' },
-      { escena: 'El farol, visto desde abajo' },
-      { ancho: 3, escena: 'Una sombra se mueve detrás de la ventana', bocadillos: [{ texto: '¿Quién anda ahí?', x: 66, y: 42 }] },
+      { imagen:'Imagenes/NovelaImagenes/mitadCola.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/casiInscripcion.webp' },
+      { ancho:3,imagen:'Imagenes/NovelaImagenes/ultimaPlaza.webp'  },
     ],
     eleccion: {
-      pregunta: '¿Cómo entra en la cabaña?',
       opciones: [
-        { texto: 'Llamar a la puerta', destino: 'final-cabana' },
-        { texto: 'Acercar el colgante a la cerradura', destino: 'final-secreto', requiere: 'colgante', pista: 'Necesitas algo que está en el centro del lago.' },
+        { texto: 'Lista de Espera', destino: 'lista-espera' },
+        { texto: 'Aceptar Concurso Premio Reducido', destino: 'participacion' },
+      ],
+    },
+  },
+
+    'lista-espera': {
+    capitulo: 'Capítulo 4',
+    seccion: 'Lista de Espera',
+    izquierda: [
+      { imagen:'Imagenes/NovelaImagenes/listaEspera.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/volviendoCasa.webp' },
+      { imagen:'Imagenes/NovelaImagenes/comentandoPadres.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/centrandoseManuela.webp' },
+      { imagen:'Imagenes/NovelaImagenes/BusquedaTrabajo.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/PadreRevisando.webp' }
+    ],
+    derecha: [
+      { imagen:'Imagenes/NovelaImagenes/padreAbrazando.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/llamadaConcurso.webp' },
+      { ancho:3,imagen:'Imagenes/NovelaImagenes/decisionAccion.webp'  },
+    ],
+    eleccion: {
+      opciones: [
+        { texto: 'Aceptar Concurso', destino: 'participacion' },
+        { texto: 'Denegar Concurso', destino: 'trabajo'},
       ],
     },
   },
@@ -201,7 +222,7 @@ export const PLIEGOS = {
 
   'final-italia': {
     capitulo: 'Capítulo 5',
-    seccion: 'El Lago Helado',
+    seccion: 'Las Pruebas',
     izquierda: [
       { ancho: 3, alto: 2,imagen:'Imagenes/NovelaImagenes/pruebasGerente.webp' },
       { ancho: 3, imagen:'Imagenes/NovelaImagenes/pruebasKevin.webp' },
@@ -213,19 +234,42 @@ export const PLIEGOS = {
     final: { titulo: 'Fin', texto: 'Final 1 de 3 · «Las Pruebas de Acceso»' },
   },
 
-  'final-concurso': {
-    capitulo: 'Capítulo 4',
-    seccion: 'La Cabaña',
+    'participacion': {
+    capitulo: 'Capítulo 5',
+    seccion: 'La Participacion',
     izquierda: [
-      { ancho: 2, escena: 'La puerta se abre con un crujido' },
-      { escena: 'Un anciano con un farol' },
-      { ancho: 3, escena: 'Interior cálido, chimenea encendida', bocadillos: [{ texto: 'Llevaba todo el invierno esperando a alguien.', x: 50, y: 42 }] },
-      { ancho: 3, escena: 'Dos tazas humeantes sobre la mesa' },
+      { imagen:'Imagenes/NovelaImagenes/gatoConcurso.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/peluqueriaCanina.webp' },
+      { imagen:'Imagenes/NovelaImagenes/gatoBonito.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/otroEjercicioGato.webp' },
+      { imagen:'Imagenes/NovelaImagenes/llegadaConcurso.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/comienzoConcurso.webp' }
     ],
     derecha: [
-      { ancho: 3, alto: 2, escena: 'Ventana con nieve cayendo; dentro, dos siluetas', cartela: 'Aquella noche, por fin, alguien escuchó la historia del lago.' },
+      { imagen:'Imagenes/NovelaImagenes/pruebaConcurso.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/premioTres.webp' },
+      { ancho:3,imagen:'Imagenes/NovelaImagenes/agradecimiento.webp'  },
     ],
-    final: { titulo: 'Fin', texto: 'Final 2 de 3 · «La cabaña encendida»' },
+    final: { titulo: 'Fin', texto: 'Final 2 de 3 · «Participacion en el Concurso»' },
+  },
+
+    'trabajo': {
+    capitulo: 'Capítulo 5',
+    seccion: 'La Participacion',
+    izquierda: [
+      { imagen:'Imagenes/NovelaImagenes/.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' },
+      { imagen:'Imagenes/NovelaImagenes/.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' },
+      { imagen:'Imagenes/NovelaImagenes/.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' }
+    ],
+    derecha: [
+      { imagen:'Imagenes/NovelaImagenes/.webp' },
+      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' },
+      { ancho:3,imagen:'Imagenes/NovelaImagenes/.webp'  },
+    ],
+  final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
   },
 
   'final-secreto': {
