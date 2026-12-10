@@ -36,7 +36,7 @@
 
 export const LIBRO = {
   titulo: 'La Dueña y el Gato',
-  inicio: 'lago-llegada',     // id del primer pliego
+  inicio: 'inicio',     // id del primer pliego
   paginaInicial: 1,          // número de la página izquierda del primer pliego
   pieIzquierdo: 'Novela Gráfica',
 };
@@ -53,7 +53,7 @@ export const LIBRO = {
 
 export const PLIEGOS = {
 
-  'lago-llegada': {
+  'inicio': {
     capitulo: 'Capítulo 1',
     seccion: 'El Amor Incondicional',
     izquierda: [
@@ -74,10 +74,10 @@ export const PLIEGOS = {
       { imagen:'Imagenes/NovelaImagenes/PropuestaComida.webp'},
       { ancho:2 ,imagen:'Imagenes/NovelaImagenes/comida.webp',bocadillos: [{ texto: '¿Que vamos a pedir?', x: 35, y: 22 }]},
     ],
-    siguiente: 'lago-orilla',
+    siguiente: 'el-viaje',
   },
 
-  'lago-orilla': {
+  'el-viaje': {
     capitulo: 'Capítulo 2',
     seccion: 'El Viaje',
     izquierda: [

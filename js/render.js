@@ -94,12 +94,7 @@ function crearFinal(final, { hayEleccionPrevia, acciones }) {
   if (final.texto) caja.append(crear('p', 'final__texto', final.texto));
 
   const botones = crear('div', 'final__botones');
-  if (hayEleccionPrevia) {
-    const otro = crear('button', null, 'Probar otro camino');
-    otro.type = 'button';
-    otro.addEventListener('click', acciones.otroCamino);
-    botones.append(otro);
-  }
+
   const inicio = crear('button', null, 'Volver a empezar');
   inicio.type = 'button';
   inicio.addEventListener('click', acciones.reiniciar);
