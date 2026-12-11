@@ -22,6 +22,7 @@
   --fuente-titulo: 'Tangerine', 'Brush Script MT', cursive;
   --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fuente-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --fuente-bocadillo: var(--fuente-texto);   /* fuente de bocadillos y cartelas */
   --duracion-hoja: 700ms;
   color-scheme: light;
 }
@@ -57,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .cabecera__titulos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
 .cabecera__titulo { margin: 0; font: 700 clamp(38px, 4.4vw, 52px)/1 var(--fuente-titulo); }
-.cabecera__capitulo { margin: 0; font: 700 clamp(24px, 2.4vw, 30px)/1;font-weight: bold; color: var(--azul); }
+.cabecera__capitulo { margin: 0; font: 700 clamp(24px, 2.4vw, 30px)/1 var(--fuente-titulo); color: var(--azul); }
 .cabecera__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 .boton-texto {
@@ -153,35 +154,43 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .cartela {
   position: absolute; top: 6px; left: 6px; z-index: 1;
-  max-width: 75%; margin: 0; padding: 2px 6px;
-  background: rgba(255, 255, 255, .94); border: 1px solid var(--indigo);
-  font: 500 clamp(10px, 5.5cqmin, 12px)/1.25 var(--fuente-texto);
+  min-width: min(8.5em, calc(100% - 12px));
+  max-width: min(18em, calc(100% - 12px));
+  margin: 0; padding: .25em .55em;
+  background: rgba(255, 255, 255, .96); border: 1.5px solid var(--indigo);
+  font: 500 clamp(11px, 5cqmin, 12.5px)/1.25 var(--fuente-bocadillo);
 }
+.cartela--corta { min-width: 0; }
 .cartela--abajo { top: auto; bottom: 6px; }
 
 .bocadillo {
   position: absolute; z-index: 2; transform: translate(-50%, -50%);
-  width: max-content; max-width: 72%; margin: 0; padding: .2em .6em;
-  background: rgba(255, 255, 255, .94); border: 1px solid var(--indigo); border-radius: 1em;
-  text-align: center; text-wrap: balance;
-  /* Tamaño según la viñeta (cqmin = su lado más corto), con mínimo y máximo legibles.
-     --escala permite agrandar o achicar un bocadillo concreto desde historia.js */
-  font: 500 calc(clamp(10px, 6.5cqmin, 13px) * var(--escala, 1))/1.2 var(--fuente-texto);
+  /* Ancho: nunca tan estrecho que salga una palabra por línea, ni tan ancho que tape la viñeta */
+  width: max-content;
+  min-width: min(8.5em, 92%);
+  max-width: min(15em, 92%);
+  margin: 0; padding: .3em .7em;
+  background: rgba(255, 255, 255, .96);
+  border: 1.5px solid var(--indigo); border-radius: 1em;
+  text-align: center; text-wrap: balance; overflow-wrap: break-word;
+  font: 500 calc(clamp(11px, 5.5cqmin, 13px) * var(--escala, 1))/1.25 var(--fuente-bocadillo);
+  color: var(--indigo);
 }
 .bocadillo::after {               /* rabito del bocadillo */
-  content: ''; position: absolute; left: 22%; bottom: -6px;
-  width: 9px; height: 9px; background: var(--blanco);
+  content: ''; position: absolute; left: 22%; bottom: -5px;
+  width: 8px; height: 8px; background: inherit;
   border-right: 1.5px solid var(--indigo); border-bottom: 1.5px solid var(--indigo);
   transform: rotate(45deg);
 }
-.bocadillo--pensamiento { border-style: dashed; border-radius: 999px; font-style: italic; }
+.bocadillo--corto { min-width: 0; }   /* textos muy cortos (♪, ¡Eh!) no se estiran */
+.bocadillo--pensamiento { border-style: dashed; border-radius: 999px; font-style: italic; padding-inline: 1em; }
 .bocadillo--pensamiento::after {
-  left: 18%; bottom: -11px; width: 7px; height: 7px;
+  left: 18%; bottom: -10px; width: 6px; height: 6px;
   border: 1.5px dashed var(--indigo); border-radius: 50%; transform: none;
 }
 .bocadillo--grito {
-  padding: 6px 12px; border-width: 2px; border-radius: 4px;
-  font: 800 calc(clamp(12px, 12cqmin, 24px) * var(--escala, 1))/1 var(--fuente-texto);
+  min-width: 0; padding: .25em .6em; border-width: 2px; border-radius: 4px;
+  font: 800 calc(clamp(13px, 11cqmin, 22px) * var(--escala, 1))/1 var(--fuente-bocadillo);
   transform: translate(-50%, -50%) rotate(-4deg);
 }
 .bocadillo--grito::after { display: none; }
@@ -347,9 +356,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   cursor: default;
 }
 /* En grande, el texto puede crecer más (sigue siendo proporcional a la viñeta) */
-.visor .bocadillo        { font-size: calc(clamp(12px, 3.6cqmin, 18px) * var(--escala, 1)); }
-.visor .bocadillo--grito { font-size: calc(clamp(16px, 8cqmin, 36px) * var(--escala, 1)); }
-.visor .cartela          { font-size: clamp(12px, 3cqmin, 16px); }
+.visor .bocadillo        { font-size: calc(clamp(13px, 3.2cqmin, 18px) * var(--escala, 1)); max-width: min(18em, 80%); }
+.visor .bocadillo--grito { font-size: calc(clamp(16px, 7cqmin, 34px) * var(--escala, 1)); }
+.visor .cartela          { font-size: clamp(13px, 2.8cqmin, 16px); max-width: min(24em, 80%); }
 .visor .vineta__escena   { font-size: clamp(14px, 4cqmin, 22px); }
 .visor--sin-texto .bocadillo,
 .visor--sin-texto .cartela { display: none; }
@@ -385,3 +394,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 440px) {
   .barra__estado { display: none; }
 }
+
+/* =========================================================================
+   LECTURA DE BOCADILLOS
+   En el libro no se ve texto: cada viñeta con diálogo muestra un icono.
+   Al pinchar la viñeta se amplía y ahí aparecen bocadillos y cartelas,
+   a un tamaño cómodo para leer.
+   ========================================================================= */
+
+/* En las páginas del libro: ocultar todo el texto */
+.pagina .bocadillo,
+.pagina .cartela { display: none; }
+
+/* Icono de "esta viñeta tiene diálogo" */
+.vineta__icono {
+  position: absolute; right: 6px; bottom: 6px; z-index: 3;
+  display: grid; place-items: center;
+  width: clamp(26px, 14cqmin, 38px); aspect-ratio: 1;
+  border: 2px solid var(--blanco); border-radius: 50%;
+  background: var(--indigo); color: var(--blanco);
+  box-shadow: 0 2px 8px rgba(27, 27, 58, .45);
+  pointer-events: none;            /* el clic lo recibe la viñeta entera */
+  transition: background .15s, transform .15s;
+}
+.vineta__icono svg { width: 56%; height: 56%; fill: currentColor; }
+.pagina .vineta:hover .vineta__icono,
+.pagina .vineta:focus-visible .vineta__icono { background: var(--azul); transform: scale(1.1); }
+.visor .vineta__icono { display: none; }
+
+/* En la viñeta ampliada: texto más grande y claro */
+.visor .bocadillo {
+  max-width: 60%; padding: .4em .9em;
+  background: var(--blanco); border-width: 2px; border-radius: 1.2em;
+  font: 500 calc(clamp(15px, 4.2cqmin, 22px) * var(--escala, 1))/1.35 var(--fuente-texto);
+}
+.visor .bocadillo--pensamiento { font-style: italic; }
+.visor .bocadillo--dialogo::after { width: 13px; height: 13px; bottom: -8px; border-width: 2px; }
+.visor .bocadillo--grito {
+  font: 800 calc(clamp(20px, 9cqmin, 44px) * var(--escala, 1))/1 var(--fuente-texto);
+}
+.visor .cartela {
+  top: 10px; left: 10px; max-width: 70%; padding: .35em .75em;
+  background: var(--blanco); border-width: 2px;
+  font: 500 clamp(15px, 3.6cqmin, 20px)/1.35 var(--fuente-texto);
+}
+.visor .cartela--abajo { top: auto; bottom: 10px; }

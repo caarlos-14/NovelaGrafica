@@ -15,6 +15,9 @@ function crear(etiqueta, clase, texto) {
   return el;
 }
 
+// Icono de bocadillo (SVG fijo, no viene de la historia)
+const ICONO_DIALOGO = '<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>';
+
 function ocupar(el, ancho = 1, alto = 1) {
   el.style.gridColumn = `span ${ancho}`;
   el.style.gridRow = `span ${alto}`;
@@ -44,13 +47,25 @@ function crearVineta(v) {
   }
 
   if (v.cartela) {
-    figura.append(crear('p', v.cartelaAbajo ? 'cartela cartela--abajo' : 'cartela', v.cartela));
+    const cartela = crear('p', v.cartelaAbajo ? 'cartela cartela--abajo' : 'cartela', v.cartela);
+    if (v.cartela.length <= 14) cartela.classList.add('cartela--corta');
+    figura.append(cartela);
+  }
+
+  // Icono que avisa de que la viñeta tiene texto (se lee al ampliarla)
+  if (v.cartela || v.bocadillos?.length) {
+    const icono = crear('span', 'vineta__icono');
+    icono.setAttribute('aria-hidden', 'true');
+    icono.innerHTML = ICONO_DIALOGO;
+    figura.append(icono);
+    figura.title = 'Pulsa para leer el diálogo';
   }
 
   for (const b of v.bocadillos ?? []) {
     const bocadillo = crear('p', `bocadillo bocadillo--${b.tipo ?? 'dialogo'}`, b.texto);
     bocadillo.style.left = `${b.x ?? 50}%`;
     bocadillo.style.top = `${b.y ?? 50}%`;
+    if (String(b.texto).length <= 14) bocadillo.classList.add('bocadillo--corto');
     if (b.tamano) bocadillo.style.setProperty('--escala', b.tamano);
     figura.append(bocadillo);
   }
@@ -94,7 +109,12 @@ function crearFinal(final, { hayEleccionPrevia, acciones }) {
   if (final.texto) caja.append(crear('p', 'final__texto', final.texto));
 
   const botones = crear('div', 'final__botones');
-
+  if (hayEleccionPrevia) {
+    const otro = crear('button', null, 'Probar otro camino');
+    otro.type = 'button';
+    otro.addEventListener('click', acciones.otroCamino);
+    botones.append(otro);
+  }
   const inicio = crear('button', null, 'Volver a empezar');
   inicio.type = 'button';
   inicio.addEventListener('click', acciones.reiniciar);

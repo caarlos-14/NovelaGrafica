@@ -36,65 +36,104 @@
 
 export const LIBRO = {
   titulo: 'La Dueña y el Gato',
-  inicio: 'inicio',     // id del primer pliego
+  inicio: 'inicio',          // id del primer pliego
   paginaInicial: 1,          // número de la página izquierda del primer pliego
   pieIzquierdo: 'Novela Gráfica',
 };
 
 /* -----------------------------------------------------------------------------
-   HISTORIA DE EJEMPLO (sustitúyela por la tuya)
+   MAPA DE LA HISTORIA
 
-   lago-llegada → lago-orilla ─┬─ Seguir al martín pescador → hielo-centro ─┬─ Correr → cabana-puerta
-                               │                                            └─ Quedarse quieta → final-hielo
-                               └─ Ir hacia la cabaña ──────────────────────────→ cabana-puerta
-   cabana-puerta ─┬─ Llamar a la puerta → final-cabana
-                  └─ Usar el colgante (requiere «colgante») → final-secreto
+   inicio → el-viaje ─┬─ Participar en el concurso → concurso-felino ─┬─ Lista de espera → lista-espera ─┬─ Aceptar → participacion (Final 2)
+                      │                                                │                                 └─ Denegar → trabajo (Final 3)
+                      │                                                └─ Premio reducido ─────────────────→ participacion (Final 2)
+                      └─ Ir con Kevin → trabajo-gerente ─┬─ Con Kevin → estancia-italia ─┐
+                                                         └─ Sola ──────→ estancia-sola ───┴→ final-italia (Final 1)
+
+   Los bocadillos solo se ven al ampliar la viñeta. x / y son la posición en %
+   (0 = izquierda / arriba, 100 = derecha / abajo): muévelos si tapan una cara.
    ----------------------------------------------------------------------------- */
+
+const IMG = 'Imagenes/NovelaImagenes/';
 
 export const PLIEGOS = {
 
+  /* ===================== CAPÍTULO 1 ===================== */
   'inicio': {
     capitulo: 'Capítulo 1',
     seccion: 'El Amor Incondicional',
     izquierda: [
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/amanacer.jpeg', cartela: 'Amanece una bonita mañana en casa de Manuela y su gato!' },
-      {imagen:'Imagenes/NovelaImagenes/levantarse.webp' },
-      {imagen:'Imagenes/NovelaImagenes/desayunar.webp' },
-      { ancho: 2, bocadillos: [{ texto: '¿Qué hacemos hoy?', x: 58, y: 12 },
-        {texto: 'Miiiaaaauuuu!', x: 78, y: 42}
-      ],imagen:'Imagenes/NovelaImagenes/planear.webp' },
-      { ancho: 3, cartela: 'Manuela decidio salir a dar una vuelta con Michi para apovechar el día',imagen:'Imagenes/NovelaImagenes/salir.webp', cartelaAbajo: true },
+      { ancho: 2, imagen: IMG + 'amanacer.jpeg',
+        cartela: '¡Amanece una bonita mañana en casa de Manuela y su gato!' },
+      { imagen: IMG + 'levantarse.webp',
+        bocadillos: [{ texto: '¡Buenos días, Michi!', x: 50, y: 16 }] },
+      { imagen: IMG + 'desayunar.webp',
+        bocadillos: [{ texto: '¡Miau, miau!', x: 88, y: 46 }] },
+      { ancho: 2, imagen: IMG + 'planear.webp',
+        bocadillos: [
+          { texto: '¿Qué hacemos hoy?', x: 58, y: 12 },
+          { texto: '¡Miiiaaaauuuu!', x: 78, y: 42 },
+        ] },
+      { ancho: 3, imagen: IMG + 'salir.webp', cartelaAbajo: true,
+        cartela: 'Manuela decidió salir a dar una vuelta con Michi para aprovechar el día.' },
     ],
     derecha: [
-      { imagen:'Imagenes/NovelaImagenes/paseo.webp' },
-      { imagen:'Imagenes/NovelaImagenes/cordones.webp', bocadillos: [{ texto: 'Vaya... El cordón', x: 62, y: 12 }] },
-      { imagen:'Imagenes/NovelaImagenes/BuenaFe.webp', bocadillos: [{ texto: 'Gracias Michi!', x: 62, y: 12 }] },
-      { imagen:'Imagenes/NovelaImagenes/parque.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/encuentro.webp',bocadillos: [{ texto: 'Hola Kevin', x: 35, y: 22 },{texto: 'Hola Manuela',x: 70, y: 5 }]},
-      { imagen:'Imagenes/NovelaImagenes/PropuestaComida.webp'},
-      { ancho:2 ,imagen:'Imagenes/NovelaImagenes/comida.webp',bocadillos: [{ texto: '¿Que vamos a pedir?', x: 35, y: 22 }]},
+      { imagen: IMG + 'paseo.webp',
+        bocadillos: [{ texto: '¡Qué buen día hace!', x: 50, y: 14 }] },
+      { imagen: IMG + 'cordones.webp',
+        bocadillos: [{ texto: 'Vaya… el cordón.', x: 62, y: 12 }] },
+      { imagen: IMG + 'BuenaFe.webp',
+        bocadillos: [{ texto: '¡Gracias, Michi!', x: 62, y: 12 }] },
+      { imagen: IMG + 'parque.webp',
+        cartela: 'En el parque, alguien conocido se acercaba.' },
+      { ancho: 2, imagen: IMG + 'encuentro.webp',
+        bocadillos: [
+          { texto: '¡Hola, Kevin!', x: 37, y: 20 },
+          { texto: '¡Hola, Manuela! ¡Cuánto tiempo!', x: 80, y: 5 },
+        ] },
+      { imagen: IMG + 'PropuestaComida.webp',
+        cartela:'Ambos decidieron ir a comer juntos para ponerse al día sobre sus vidas.', cartelaAbajo:true},
+      { ancho: 2, imagen: IMG + 'comida.webp',
+        bocadillos: [
+          { texto: '¿Qué vamos a pedir?', x: 39, y: 16 },
+          { texto: 'Lo que más te apetezca', x: 72, y: 10 },
+        ] },
     ],
     siguiente: 'el-viaje',
   },
 
+  /* ===================== CAPÍTULO 2 ===================== */
   'el-viaje': {
     capitulo: 'Capítulo 2',
     seccion: 'La Decisión',
     izquierda: [
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/invitacionViaje.webp' },
-      { imagen:'Imagenes/NovelaImagenes/PensandoManuela.webp' },
-      { imagen:'Imagenes/NovelaImagenes/despedida.webp'},
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/cocheRoto.webp'},
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/manuelaConsolando.webp'},
-      { imagen:'Imagenes/NovelaImagenes/costoArregloCoche.webp'},
+      { ancho: 2, imagen: IMG + 'invitacionViaje.webp',
+        bocadillos: [{ texto: '¿Quieres venirte conmigo a hacer las pruebas de acceso?', x: 36, y: 74 }] },
+      { imagen: IMG + 'PensandoManuela.webp',
+        bocadillos: [
+          { texto: '¡La ubicación es esta!', x: 62, y: 12 },
+          { texto: 'No sé… tendría que pensarlo.', x: 40, y: 38 },
+        ] },
+      { imagen: IMG + 'despedida.webp',
+        bocadillos: [{ texto: 'Ya te confirmo lo que decida, ¿vale? ¡Adiós, Kevin!', x: 45, y: 16 }] },
+      { ancho: 2, imagen: IMG + 'cocheRoto.webp',
+        cartela: 'De vuelta a casa, el coche empezó a echar humo.',
+        bocadillos: [{ texto: '¡No, no, no! ¡Ahora no!', x: 70, y: 40, tipo: 'grito' }] },
+      { ancho: 2, imagen: IMG + 'manuelaConsolando.webp',
+        bocadillos: [{ texto: 'Tranquilo, Michi… lo arreglaremos.', x: 40, y: 16 }] },
+      { imagen: IMG + 'costoArregloCoche.webp',
+        bocadillos: [{ texto: '¿¡Tanto cuesta el arreglo!?', x: 50, y: 14 }] },
     ],
     derecha: [
-      { alto:2,imagen:'Imagenes/NovelaImagenes/pensandoArreglo.webp'   },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/concursoFelino.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/posibleTrabajo.webp' },
+      { alto: 2, imagen: IMG + 'pensandoArreglo.webp',
+        bocadillos: [{ texto: '¿De dónde voy a sacar ese dinero…?', x: 50, y: 14, tipo: 'pensamiento' }] },
+      { ancho: 2, imagen: IMG + 'concursoFelino.webp',
+        cartela: 'Entonces vio un cartel: concurso felino, con un buen premio en metálico.' },
+      { ancho: 2, imagen: IMG + 'posibleTrabajo.webp',
+        bocadillos: [{ texto: 'O quizá… el puesto de gerente que me contó Kevin.', x: 40, y: 16, tipo: 'pensamiento' }] },
     ],
     eleccion: {
-      pregunta: '¿Por dónde sigue la historia?',
+      pregunta: '¿Qué hace Manuela?',
       opciones: [
         { texto: 'Participar en el concurso', destino: 'concurso-felino' },
         { texto: 'Ir con Kevin para intentar conseguir el puesto de gerente', destino: 'trabajo-gerente' },
@@ -102,188 +141,258 @@ export const PLIEGOS = {
     },
   },
 
+  /* ===================== CAPÍTULO 3 · Camino del trabajo ===================== */
   'trabajo-gerente': {
     capitulo: 'Capítulo 3',
     seccion: 'La Oportunidad',
     izquierda: [
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/mensajeQuedada.webp' },
-      { imagen:'Imagenes/NovelaImagenes/maleta.webp' },
-      { ancho: 3,imagen:'Imagenes/NovelaImagenes/dormir.webp' },
-      { imagen:'Imagenes/NovelaImagenes/caminoAeropuerto.webp' },
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/viajeItalia.webp'},
+      { ancho: 2, imagen: IMG + 'mensajeQuedada.webp',
+        bocadillos: [{ texto: 'Kevin, me apunto. ¿Cuándo salimos?', x: 40, y: 16 }] },
+      { imagen: IMG + 'maleta.webp',
+        bocadillos: [{ texto: '¡Miau!', x: 70, y: 18 }] },
+      { ancho: 3, imagen: IMG + 'dormir.webp',
+        cartela: 'Esa noche casi no pudo dormir de los nervios.' },
+      { imagen: IMG + 'caminoAeropuerto.webp',
+        bocadillos: [{ texto: '¡Allá vamos!', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'viajeItalia.webp',
+        cartela: 'Destino: Italia.' },
     ],
     derecha: [
-      { ancho: 3, imagen:'Imagenes/NovelaImagenes/Viajando.webp'},
-      { imagen:'Imagenes/NovelaImagenes/Italia.webp' },
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/DecisionEstancia.webp' },
+      { ancho: 3, imagen: IMG + 'Viajando.webp',
+        bocadillos: [
+          { texto: '¿Nerviosa?', x: 30, y: 16 },
+          { texto: 'Un poco… pero con ganas.', x: 70, y: 34 },
+        ] },
+      { imagen: IMG + 'Italia.webp',
+        cartela: '¡Benvenuti in Italia!' },
+      { ancho: 2, imagen: IMG + 'DecisionEstancia.webp',
+        bocadillos: [{ texto: 'Podemos compartir alojamiento, si quieres.', x: 40, y: 16 }] },
     ],
     eleccion: {
-      pregunta: '¿Qué hace?',
+      pregunta: '¿Dónde se aloja Manuela?',
       opciones: [
-        { texto: 'Estancia con Kevin', destino: 'estancia-italia'},
-        { texto: 'Estancia sola', destino: 'estancia-sola'},
+        { texto: 'Estancia con Kevin', destino: 'estancia-italia' },
+        { texto: 'Estancia sola', destino: 'estancia-sola' },
       ],
     },
   },
 
+  /* ===================== CAPÍTULO 3 · Camino del concurso ===================== */
   'concurso-felino': {
     capitulo: 'Capítulo 3',
     seccion: 'La Inscripción',
     izquierda: [
-      { imagen:'Imagenes/NovelaImagenes/emocionConcurso.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/esperanzaConcurso.webp' },
-      { imagen:'Imagenes/NovelaImagenes/inscripcionConcurso.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/imprimiendoFormulario.webp' },
-      { imagen:'Imagenes/NovelaImagenes/lugarConcurso.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/concursoFila.webp' }
+      { imagen: IMG + 'emocionConcurso.webp',
+        bocadillos: [{ texto: '¡Michi, vamos a participar!', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'esperanzaConcurso.webp',
+        bocadillos: [{ texto: 'Con ese premio podría arreglar el coche…', x: 40, y: 16, tipo: 'pensamiento' }] },
+      { imagen: IMG + 'inscripcionConcurso.webp',
+        cartela: 'Inscripciones abiertas hasta completar plazas.' },
+      { ancho: 2, imagen: IMG + 'imprimiendoFormulario.webp',
+        bocadillos: [{ texto: 'Formulario impreso. ¡Listo!', x: 40, y: 16 }] },
+      { imagen: IMG + 'lugarConcurso.webp',
+        cartela: 'El día de la inscripción.' },
+      { ancho: 2, imagen: IMG + 'concursoFila.webp',
+        bocadillos: [{ texto: '¿¡Toda esta gente viene al concurso!?', x: 40, y: 16 }] },
     ],
     derecha: [
-      { imagen:'Imagenes/NovelaImagenes/mitadCola.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/casiInscripcion.webp' },
-      { ancho:3,imagen:'Imagenes/NovelaImagenes/ultimaPlaza.webp'  },
+      { imagen: IMG + 'mitadCola.webp',
+        bocadillos: [{ texto: 'Ánimo, Michi, ya queda menos.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'casiInscripcion.webp',
+        bocadillos: [{ texto: '¡Siguiente, por favor!', x: 65, y: 16 }] },
+      { ancho: 3, imagen: IMG + 'ultimaPlaza.webp',
+        bocadillos: [
+          { texto: 'Lo siento, solo queda una plaza… y con el premio reducido.', x: 62, y: 16 },
+          { texto: '¿Y ahora qué hago?', x: 28, y: 42, tipo: 'pensamiento' },
+        ] },
     ],
     eleccion: {
+      pregunta: 'Solo queda una plaza con premio reducido. ¿Qué hace?',
       opciones: [
-        { texto: 'Lista de Espera', destino: 'lista-espera' },
-        { texto: 'Aceptar Concurso Premio Reducido', destino: 'participacion' },
+        { texto: 'Apuntarse a la lista de espera', destino: 'lista-espera' },
+        { texto: 'Aceptar el concurso con premio reducido', destino: 'participacion' },
       ],
     },
   },
 
-    'lista-espera': {
+  /* ===================== CAPÍTULO 4 · Lista de espera ===================== */
+  'lista-espera': {
     capitulo: 'Capítulo 4',
     seccion: 'Lista de Espera',
     izquierda: [
-      { imagen:'Imagenes/NovelaImagenes/listaEspera.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/volviendoCasa.webp' },
-      { imagen:'Imagenes/NovelaImagenes/comentandoPadres.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/centrandoseManuela.webp' },
-      { imagen:'Imagenes/NovelaImagenes/BusquedaTrabajo.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/PadreRevisando.webp' }
+      { imagen: IMG + 'listaEspera.webp',
+        bocadillos: [{ texto: 'Te avisaremos si queda alguna plaza libre.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'volviendoCasa.webp',
+        cartela: 'Manuela volvió a casa con la esperanza a medias.' },
+      { imagen: IMG + 'comentandoPadres.webp',
+        bocadillos: [{ texto: 'Mamá, papá… estoy en lista de espera.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'centrandoseManuela.webp',
+        bocadillos: [{ texto: 'No puedo quedarme de brazos cruzados.', x: 40, y: 16, tipo: 'pensamiento' }] },
+      { imagen: IMG + 'BusquedaTrabajo.webp',
+        cartela: 'Mientras esperaba, empezó a buscar trabajo.' },
+      { ancho: 2, imagen: IMG + 'PadreRevisando.webp',
+        bocadillos: [{ texto: 'A ver… este currículum está muy bien.', x: 40, y: 16 }] },
     ],
     derecha: [
-      { imagen:'Imagenes/NovelaImagenes/padreAbrazando.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/llamadaConcurso.webp' },
-      { ancho:3,imagen:'Imagenes/NovelaImagenes/decisionAccion.webp'  },
+      { imagen: IMG + 'padreAbrazando.webp',
+        bocadillos: [{ texto: 'Saldrá bien, hija.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'llamadaConcurso.webp',
+        bocadillos: [
+          { texto: '¿Manuela? Se ha liberado una plaza en el concurso.', x: 62, y: 16 },
+          { texto: '¿¡En serio!?', x: 25, y: 46 },
+        ] },
+      { ancho: 3, imagen: IMG + 'decisionAccion.webp',
+        bocadillos: [{ texto: '¿Concurso… o sigo buscando trabajo?', x: 40, y: 16, tipo: 'pensamiento' }] },
     ],
     eleccion: {
+      pregunta: '¿Acepta la plaza del concurso?',
       opciones: [
-        { texto: 'Aceptar Concurso', destino: 'participacion' },
-        { texto: 'Denegar Concurso', destino: 'trabajo'},
+        { texto: 'Aceptar el concurso', destino: 'participacion' },
+        { texto: 'Rechazar el concurso', destino: 'trabajo' },
       ],
     },
   },
 
-    'estancia-italia': {
+  /* ===================== CAPÍTULO 4 · Italia con Kevin ===================== */
+  'estancia-italia': {
     capitulo: 'Capítulo 4',
-    seccion: 'El trabajo',
+    seccion: 'El Trabajo',
     izquierda: [
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/taxi.webp' },
-      { imagen:'Imagenes/NovelaImagenes/vistasTaxi.webp' },
-      { ancho: 3,imagen:'Imagenes/NovelaImagenes/estanciaConjunta.webp' },
-      { imagen:'Imagenes/NovelaImagenes/checkinRoma.webp' },
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/habitacionRoma.webp'},
+      { ancho: 2, imagen: IMG + 'taxi.webp',
+        bocadillos: [{ texto: 'Al hotel, por favor.', x: 40, y: 16 }] },
+      { imagen: IMG + 'vistasTaxi.webp',
+        bocadillos: [{ texto: '¡Qué bonito es Roma!', x: 50, y: 14 }] },
+      { ancho: 3, imagen: IMG + 'estanciaConjunta.webp',
+        cartela: 'Manuela y Kevin compartirían alojamiento durante las pruebas.' },
+      { imagen: IMG + 'checkinRoma.webp',
+        bocadillos: [{ texto: 'Buongiorno! Tenemos una reserva.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'habitacionRoma.webp',
+        bocadillos: [{ texto: '¡Miau!', x: 75, y: 40 }] },
     ],
     derecha: [
-      { ancho: 3, imagen:'Imagenes/NovelaImagenes/preparandosePrueba.webp'},
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/entrenamiento.webp' },
-      { imagen:'Imagenes/NovelaImagenes/comidaprePruebas.webp' },
+      { ancho: 3, imagen: IMG + 'preparandosePrueba.webp',
+        bocadillos: [
+          { texto: '¿Repasamos juntos una vez más?', x: 30, y: 16 },
+          { texto: '¡Vamos allá!', x: 72, y: 30 },
+        ] },
+      { ancho: 2, imagen: IMG + 'entrenamiento.webp',
+        cartela: 'Días de estudio y entrenamiento.' },
+      { imagen: IMG + 'comidaprePruebas.webp',
+        bocadillos: [{ texto: 'Mañana es el gran día.', x: 50, y: 14 }] },
     ],
     eleccion: {
-      pregunta: 'Descrube el final!',
+      pregunta: '¡Descubre el final!',
       opciones: [
-        { texto: 'Pruebas de Acceso', destino: 'final-italia'},
+        { texto: 'Pruebas de acceso', destino: 'final-italia' },
       ],
     },
   },
 
-    'estancia-sola': {
+  /* ===================== CAPÍTULO 4 · Italia sola ===================== */
+  'estancia-sola': {
     capitulo: 'Capítulo 4',
-    seccion: 'El trabajo',
+    seccion: 'El Trabajo',
     izquierda: [
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/caminoManuela.webp' },
-      { imagen:'Imagenes/NovelaImagenes/hotelManuela.webp' },
-      { ancho: 3,imagen:'Imagenes/NovelaImagenes/checinManuela.webp' },
-      { imagen:'Imagenes/NovelaImagenes/habitacionManuela.webp' },
-      { ancho: 2, imagen:'Imagenes/NovelaImagenes/ManuelaGerente.webp'},
+      { ancho: 2, imagen: IMG + 'caminoManuela.webp',
+        cartela: 'Manuela prefirió alojarse por su cuenta.' },
+      { imagen: IMG + 'hotelManuela.webp',
+        bocadillos: [{ texto: 'Aquí estaré tranquila.', x: 50, y: 14 }] },
+      { ancho: 3, imagen: IMG + 'checinManuela.webp',
+        bocadillos: [{ texto: 'Buongiorno! Una habitación a nombre de Manuela.', x: 40, y: 16 }] },
+      { imagen: IMG + 'habitacionManuela.webp',
+        bocadillos: [{ texto: '¡Miau!', x: 70, y: 40 }] },
+      { ancho: 2, imagen: IMG + 'ManuelaGerente.webp',
+        bocadillos: [{ texto: 'Tengo que demostrar que puedo ser gerente.', x: 40, y: 16, tipo: 'pensamiento' }] },
     ],
     derecha: [
-      { ancho: 3, imagen:'Imagenes/NovelaImagenes/caminoPruebas.webp'},
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/entrenamiento.webp' },
-      { imagen:'Imagenes/NovelaImagenes/comidaprePruebas.webp' },
+      { ancho: 3, imagen: IMG + 'caminoPruebas.webp',
+        cartela: 'Cada mañana, camino de la preparación.' },
+      { ancho: 2, imagen: IMG + 'entrenamiento.webp',
+        cartela: 'Días de estudio y entrenamiento.' },
+      { imagen: IMG + 'comidaprePruebas.webp',
+        bocadillos: [{ texto: 'Mañana es el gran día.', x: 50, y: 14 }] },
     ],
     eleccion: {
-      pregunta: 'Descrube el final!',
+      pregunta: '¡Descubre el final!',
       opciones: [
-        { texto: 'Pruebas de Acceso', destino: 'final-italia'},
+        { texto: 'Pruebas de acceso', destino: 'final-italia' },
       ],
     },
   },
 
+  /* ===================== CAPÍTULO 5 · Final 1 ===================== */
   'final-italia': {
     capitulo: 'Capítulo 5',
     seccion: 'Las Pruebas',
     izquierda: [
-      { ancho: 3, alto: 2,imagen:'Imagenes/NovelaImagenes/pruebasGerente.webp' },
-      { ancho: 3, imagen:'Imagenes/NovelaImagenes/pruebasKevin.webp' },
+      { ancho: 3, alto: 2, imagen: IMG + 'pruebasGerente.webp',
+        cartela: 'Llegó el día de las pruebas de acceso.',
+        bocadillos: [{ texto: 'Puede empezar cuando quiera.', x: 65, y: 30 }] },
+      { ancho: 3, imagen: IMG + 'pruebasKevin.webp',
+        bocadillos: [{ texto: '¡Suerte, Manuela!', x: 40, y: 18 }] },
     ],
     derecha: [
-      { ancho: 3,imagen:'Imagenes/NovelaImagenes/confirmacion.webp' },
-      { ancho: 3,imagen:'Imagenes/NovelaImagenes/notificacion.webp' }
+      { ancho: 3, imagen: IMG + 'confirmacion.webp',
+        cartela: 'Unos días después llegó la respuesta.' },
+      { ancho: 3, imagen: IMG + 'notificacion.webp',
+        bocadillos: [{ texto: '¡Lo he conseguido! ¡Soy la nueva gerente!', x: 45, y: 18 }] },
     ],
-    final: { titulo: 'Fin', texto: 'Final 1 de 3 · «Las Pruebas de Acceso»' },
+    final: { titulo: 'Fin', texto: 'Final 1 de 3 · «Las pruebas de acceso»' },
   },
 
-    'participacion': {
+  /* ===================== CAPÍTULO 5 · Final 2 ===================== */
+  'participacion': {
     capitulo: 'Capítulo 5',
-    seccion: 'La Participacion',
+    seccion: 'La Participación',
     izquierda: [
-      { imagen:'Imagenes/NovelaImagenes/gatoConcurso.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/peluqueriaCanina.webp' },
-      { imagen:'Imagenes/NovelaImagenes/gatoBonito.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/otroEjercicioGato.webp' },
-      { imagen:'Imagenes/NovelaImagenes/llegadaConcurso.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/comienzoConcurso.webp' }
+      { imagen: IMG + 'gatoConcurso.webp',
+        bocadillos: [{ texto: '¡Vas a ser el más guapo, Michi!', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'peluqueriaCanina.webp',
+        cartela: 'Primero, una visita a la peluquería.' },
+      { imagen: IMG + 'gatoBonito.webp',
+        bocadillos: [{ texto: '¡Miau!', x: 70, y: 18 }] },
+      { ancho: 2, imagen: IMG + 'otroEjercicioGato.webp',
+        bocadillos: [{ texto: '¡Muy bien, Michi! Otra vez.', x: 40, y: 16 }] },
+      { imagen: IMG + 'llegadaConcurso.webp',
+        cartela: 'Por fin llegó el día del concurso.' },
+      { ancho: 2, imagen: IMG + 'comienzoConcurso.webp',
+        bocadillos: [{ texto: '¡Bienvenidos al concurso felino!', x: 50, y: 16, tipo: 'grito' }] },
     ],
     derecha: [
-      { imagen:'Imagenes/NovelaImagenes/pruebaConcurso.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/premioTres.webp' },
-      { ancho:3,imagen:'Imagenes/NovelaImagenes/agradecimiento.webp'  },
+      { imagen: IMG + 'pruebaConcurso.webp',
+        bocadillos: [{ texto: '¡Tú puedes, Michi!', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'premioTres.webp',
+        bocadillos: [{ texto: '¡Y el tercer premio es para… Michi!', x: 60, y: 16 }] },
+      { ancho: 3, imagen: IMG + 'agradecimiento.webp',
+        bocadillos: [{ texto: 'Gracias, Michi. Contigo todo es posible.', x: 40, y: 16 }] },
     ],
-    final: { titulo: 'Fin', texto: 'Final 2 de 3 · «Participacion en el Concurso»' },
+    final: { titulo: 'Fin', texto: 'Final 2 de 3 · «Participación en el concurso»' },
   },
 
-    'trabajo': {
+  /* ===================== CAPÍTULO 5 · Final 3 =====================
+     Aún no tiene imágenes: cuando las tengas, cambia cada "escena" por imagen: IMG + 'nombre.webp' */
+  'trabajo': {
     capitulo: 'Capítulo 5',
-    seccion: 'La Participacion',
+    seccion: 'El Trabajo',
     izquierda: [
-      { imagen:'Imagenes/NovelaImagenes/.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' },
-      { imagen:'Imagenes/NovelaImagenes/.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' },
-      { imagen:'Imagenes/NovelaImagenes/.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' }
+      { escena: 'Manuela rechaza la plaza por teléfono',
+        bocadillos: [{ texto: 'Gracias, pero dejaré la plaza para otra persona.', x: 50, y: 14 }] },
+      { ancho: 2, escena: 'Revisa ofertas de trabajo en el portátil',
+        cartela: 'Manuela decidió centrarse en encontrar trabajo.' },
+      { escena: 'Llama a una de las ofertas' },
+      { ancho: 2, escena: 'Entrevista de trabajo',
+        bocadillos: [{ texto: '¿Cuándo podría empezar?', x: 60, y: 16 }] },
+      { escena: 'Sale de la entrevista sonriendo' },
+      { ancho: 2, escena: 'Le da la noticia a Michi',
+        bocadillos: [{ texto: '¡Michi, me han cogido!', x: 40, y: 16 }] },
     ],
     derecha: [
-      { imagen:'Imagenes/NovelaImagenes/.webp' },
-      { ancho: 2,imagen:'Imagenes/NovelaImagenes/.webp' },
-      { ancho:3,imagen:'Imagenes/NovelaImagenes/.webp'  },
+      { escena: 'Primer día de trabajo' },
+      { ancho: 2, escena: 'Recoge el coche arreglado del taller',
+        cartela: 'Con su primer sueldo, por fin pudo arreglar el coche.' },
+      { ancho: 3, escena: 'Manuela y Michi en el coche, de paseo',
+        bocadillos: [{ texto: '¡Miau!', x: 70, y: 30 }] },
     ],
-  final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
-  },
-
-  'final-secreto': {
-    capitulo: 'Capítulo V',
-    seccion: 'La Cabaña',
-    izquierda: [
-      { ancho: 3, escena: 'La cerradura se funde como nieve al sol', cartela: 'El hielo de la cerradura se deshizo al tocar la pluma.' },
-      { ancho: 2, escena: 'Dentro: cientos de plumas de plata colgadas del techo' },
-      { escena: 'El martín pescador entra por la ventana' },
-      { ancho: 3, escena: 'Las plumas brillan todas a la vez' },
-    ],
-    derecha: [
-      { ancho: 3, alto: 2, escena: 'Plano final: la cabaña ilumina todo el lago de azul', bocadillos: [{ texto: 'Así que este era el camino de vuelta.', x: 50, y: 72, tipo: 'pensamiento' }] },
-    ],
-    final: { titulo: 'Fin', texto: 'Final secreto · «La pluma de plata»' },
+    final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
   },
 };
