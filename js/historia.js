@@ -207,8 +207,8 @@ export const PLIEGOS = {
     eleccion: {
       pregunta: '¿Qué hace?',
       opciones: [
-        { texto: 'Apuntarse a la lista de espera', destino: 'lista-espera' },
-        { texto: 'Aceptar el concurso con premio reducido', destino: 'participacion' },
+        { texto: 'Apuntarse a la Lista de Espera', destino: 'lista-espera' },
+        { texto: 'Otra Alternativa', destino: 'alternativa' },
       ],
     },
   },
@@ -219,28 +219,24 @@ export const PLIEGOS = {
     seccion: 'Lista de Espera',
     izquierda: [
       { imagen: IMG + 'listaEspera.webp',
-        bocadillos: [{ texto: 'Te avisaremos si queda alguna plaza libre.', x: 50, y: 14 }] },
+        cartela: 'Manuela al llegar al puesto no consiguio la inscripción al concurso principal y la invitaron a apuntarse a la lista de espera y esperar a que apareciera una oportunidad.' },
       { ancho: 2, imagen: IMG + 'volviendoCasa.webp',
-        cartela: 'Manuela volvió a casa con la esperanza a medias.' },
+        cartela: 'Manuela volvió a casa con la esperanza de que la llamaran para poder acceder al concurso.' },
       { imagen: IMG + 'comentandoPadres.webp',
-        bocadillos: [{ texto: 'Mamá, papá… estoy en lista de espera.', x: 50, y: 14 }] },
+        bocadillos: [{ texto: 'Mamá, papá… estoy en lista de espera.', x: 50, y: 34 }], cartela:'La pena era el tema presente de Manuela, pero estaba decidida de que de alguna manera tenia que ayudar a sus padres.' },
       { ancho: 2, imagen: IMG + 'centrandoseManuela.webp',
-        bocadillos: [{ texto: 'No puedo quedarme de brazos cruzados.', x: 40, y: 16, tipo: 'pensamiento' }] },
+        bocadillos: [{ texto: 'No puedo quedarme de brazos cruzados.', x: 60, y: 30, tipo: 'pensamiento', tamano:'0.8' }] },
       { imagen: IMG + 'BusquedaTrabajo.webp',
-        cartela: 'Mientras esperaba, empezó a buscar trabajo.' },
+        cartela: 'Mientras esperaba, empezó a buscar trabajo para poder tener una via de escape al problema que tanto le preocupaba.' },
       { ancho: 2, imagen: IMG + 'PadreRevisando.webp',
-        bocadillos: [{ texto: 'A ver… este currículum está muy bien.', x: 40, y: 16 }] },
+        bocadillos: [{ texto: 'A ver… ese currículum está muy bien.', x: 30, y: 14 }] },
     ],
     derecha: [
       { imagen: IMG + 'padreAbrazando.webp',
-        bocadillos: [{ texto: 'Saldrá bien, hija.', x: 50, y: 14 }] },
-      { ancho: 2, imagen: IMG + 'llamadaConcurso.webp',
-        bocadillos: [
-          { texto: '¿Manuela? Se ha liberado una plaza en el concurso.', x: 62, y: 16 },
-          { texto: '¿¡En serio!?', x: 25, y: 46 },
-        ] },
+        bocadillos: [{ texto: 'Saldrá bien, hija.', x: 60, y: 30 }] },
+      { ancho: 2, imagen: IMG + 'llamadaConcurso.webp',cartela:'Al final acabaron llamando a Manuela del concurso para apuntarse.'},
       { ancho: 3, imagen: IMG + 'decisionAccion.webp',
-        bocadillos: [{ texto: '¿Concurso… o sigo buscando trabajo?', x: 40, y: 16, tipo: 'pensamiento' }] },
+        bocadillos: [{ texto: '¿Que hago al final?', x: 65, y: 40, tipo: 'pensamiento', tamano:'0.8'}] },
     ],
     eleccion: {
       pregunta: '¿Acepta la plaza del concurso?',
@@ -249,6 +245,56 @@ export const PLIEGOS = {
         { texto: 'Rechazar el concurso', destino: 'trabajo' },
       ],
     },
+  },
+
+    'trabajo': {
+    capitulo: 'Capítulo 4',
+    seccion: 'El Trabajo',
+    izquierda: [
+      { imagen: IMG + 'cv.webp',
+        bocadillos: [{ texto: 'Gracias, pero dejaré la plaza para otra persona.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + 'paseoCV.webp',
+        cartela: 'Manuela decidió centrarse en encontrar trabajo.' },
+      { imagen: IMG + 'echandoCV.webp' },
+      { ancho: 2,imagen: IMG + 'otroTrabajo.webp',
+        bocadillos: [{ texto: '¿Cuándo podría empezar?', x: 60, y: 16 }] },
+      { imagen: IMG + 'echandoCVOnline.webp' },
+      { ancho: 2, imagen: IMG + 'buzonesTiendas.webp',
+        bocadillos: [{ texto: '¡Michi, me han cogido!', x: 40, y: 16 }] },
+    ],
+    derecha: [
+      { imagen: IMG + 'volviendoCasaCV.webp' },
+      { ancho: 2, imagen: IMG + 'EsperandoLLamada.webp',
+        cartela: 'Con su primer sueldo, por fin pudo arreglar el coche.' },
+      { ancho: 3, imagen: IMG + 'seleccion.webp',
+        bocadillos: [{ texto: '¡Miau!', x: 70, y: 30 }] },
+    ],
+    final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
+  },
+
+    'alternativa': {
+    capitulo: 'Capítulo 4',
+    seccion: 'La Otra Opción',
+    izquierda: [
+      { imagen: IMG + '.webp',
+        bocadillos: [{ texto: 'Gracias, pero dejaré la plaza para otra persona.', x: 50, y: 14 }] },
+      { ancho: 2, imagen: IMG + '.webp',
+        cartela: 'Manuela decidió centrarse en encontrar trabajo.' },
+      { imagen: IMG + '.webp' },
+      { ancho: 2,imagen: IMG + '.webp',
+        bocadillos: [{ texto: '¿Cuándo podría empezar?', x: 60, y: 16 }] },
+      { imagen: IMG + '.webp' },
+      { ancho: 2, imagen: IMG + '.webp',
+        bocadillos: [{ texto: '¡Michi, me han cogido!', x: 40, y: 16 }] },
+    ],
+    derecha: [
+      { imagen: IMG + '.webp' },
+      { ancho: 2, imagen: IMG + '.webp',
+        cartela: 'Con su primer sueldo, por fin pudo arreglar el coche.' },
+      { ancho: 3, imagen: IMG + '.webp',
+        bocadillos: [{ texto: '¡Miau!', x: 70, y: 30 }] },
+    ],
+    final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
   },
 
   /* ===================== CAPÍTULO 4 · Italia con Kevin ===================== */
@@ -365,32 +411,5 @@ export const PLIEGOS = {
         bocadillos: [{ texto: 'Gracias a los dos, os quiero.', x: 50, y: 0, tamano:'0.7' }] },
     ],
     final: { titulo: 'Fin', texto: 'Final 2 de 3 · «Participación en el concurso»' },
-  },
-
-  /* ===================== CAPÍTULO 5 · Final 3 =====================
-     Aún no tiene imágenes: cuando las tengas, cambia cada "escena" por imagen: IMG + 'nombre.webp' */
-  'trabajo': {
-    capitulo: 'Capítulo 5',
-    seccion: 'El Trabajo',
-    izquierda: [
-      { imagen: IMG + 'cv.webp',
-        bocadillos: [{ texto: 'Gracias, pero dejaré la plaza para otra persona.', x: 50, y: 14 }] },
-      { ancho: 2, imagen: IMG + 'paseoCV.webp',
-        cartela: 'Manuela decidió centrarse en encontrar trabajo.' },
-      { imagen: IMG + 'echandoCV.webp' },
-      { ancho: 2,imagen: IMG + 'otroTrabajo.webp',
-        bocadillos: [{ texto: '¿Cuándo podría empezar?', x: 60, y: 16 }] },
-      { imagen: IMG + 'echandoCVOnline.webp' },
-      { ancho: 2, imagen: IMG + 'buzonesTiendas.webp',
-        bocadillos: [{ texto: '¡Michi, me han cogido!', x: 40, y: 16 }] },
-    ],
-    derecha: [
-      { imagen: IMG + 'volviendoCasaCV.webp' },
-      { ancho: 2, imagen: IMG + 'EsperandoLLamada.webp',
-        cartela: 'Con su primer sueldo, por fin pudo arreglar el coche.' },
-      { ancho: 3, imagen: IMG + 'seleccion.webp',
-        bocadillos: [{ texto: '¡Miau!', x: 70, y: 30 }] },
-    ],
-    final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
   },
 };
