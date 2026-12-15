@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,600;0,800;1,500&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="portada-activa">
 
   <!-- ============ CABECERA ============ -->
   <header class="cabecera">
@@ -17,6 +17,10 @@
       <p class="cabecera__capitulo" id="capitulo">Capítulo 1 · El Amor Incondicional</p>
     </div>
     <div class="cabecera__acciones">
+      <button class="boton-texto boton-texto--destacado" id="btn-personajes" type="button" aria-haspopup="dialog" aria-expanded="false" title="Ver los personajes (P)">
+        <svg class="icono-personas" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.5c.6-3.4 3.1-5.5 6.2-5.5s5.6 2.1 6.2 5.5z"/><circle cx="16.8" cy="9" r="2.6"/><path d="M16.5 13.2c2.6.1 4.4 2 4.8 4.8h-4.1c-.3-1.8-1.1-3.4-2.3-4.4.5-.2 1-.4 1.6-.4z"/></svg>
+        <span class="boton-texto__etiqueta">Personajes</span>
+      </button>
       <button class="boton-texto" id="ir-marca" type="button" hidden>
         <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M0 0h12v16l-6-4-6 4z"/></svg>
         Ir al marcapáginas
@@ -35,7 +39,33 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
 
-    <div class="libro" id="libro">
+    <div class="libro libro--cargando libro--cerrado" id="libro" aria-busy="true">
+      <!-- Símbolo de carga mientras se prepara el libro (app.js lo quita al pintar) -->
+      <div class="carga-libro" id="carga-libro" role="status">
+        <span class="cargador__rueda cargador__rueda--grande" aria-hidden="true"></span>
+        <span class="carga-libro__texto">Abriendo el libro…</span>
+      </div>
+
+      <!-- PORTADA: el libro empieza cerrado; al pulsar «Abrir el libro» la tapa gira y empieza la historia -->
+      <div class="portada" id="portada">
+        <div class="portada__tapa">
+          <div class="portada__frente">
+            <p class="portada__ante">Novela gráfica</p>
+            <h2 class="portada__titulo" id="portada-titulo">La Dueña y el Gato</h2>
+            <figure class="vineta portada__ilustracion vineta--cargando">
+              <img class="vineta__img" src="Imagenes/NovelaImagenes/gatoBonito.webp" alt="Manuela jugando con su gato Michi en el salón" decoding="async">
+              <span class="cargador" role="status"><span class="cargador__rueda"></span><span class="solo-lectores">Cargando portada…</span></span>
+            </figure>
+            <button class="portada__abrir" id="abrir-libro" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.8 4.3 4 4.3v13.4c3.8 0 6.3.7 8 2.2 1.7-1.5 4.2-2.2 8-2.2V4.3c-3.8 0-6.3.7-8 2.2zm0 0v13.4"/></svg>
+              Abrir el libro
+            </button>
+            <p class="portada__pista">o pulsa Enter</p>
+          </div>
+          <div class="portada__dorso" aria-hidden="true"></div>
+        </div>
+      </div>
+
       <!-- Cinta del marcapáginas: cuelga del borde superior cuando está puesta -->
       <button class="cinta" id="cinta" type="button" aria-pressed="false" title="Poner marcapáginas aquí (B)">
         <span class="solo-lectores">Marcapáginas</span>
@@ -60,10 +90,22 @@
     <span class="barra__estado" id="estado-pliego">Pliego 1 de 1</span>
     <button class="barra__btn barra__btn--principal" id="btn-siguiente" type="button">Página siguiente →</button>
   </nav>
-  <p class="nota">Historia basada en gustos y preferencias de gente de mi entorno · para su uso simple --> Teclas: ← → para pasar, B para el marcapáginas</p>
+  <p class="nota">Historia basada en gustos y preferencias de gente de mi entorno · para su uso simple --> Teclas: ← → para pasar, B para el marcapáginas, P para ver los personajes</p>
 
   <!-- Aviso flotante (toast) -->
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Panel de personajes (las tarjetas se crean desde app.js con PERSONAJES de historia.js) -->
+  <div class="modal modal--personajes" id="personajes" hidden>
+    <div class="personajes" role="dialog" aria-modal="true" aria-labelledby="personajes-titulo">
+      <div class="personajes__cabecera">
+        <h2 class="personajes__titulo" id="personajes-titulo">Personajes</h2>
+        <button class="personajes__cerrar" id="personajes-cerrar" type="button" aria-label="Cerrar personajes">✕</button>
+      </div>
+      <p class="personajes__intro">Quién es quién en «<span id="personajes-libro"></span>».</p>
+      <ul class="personajes__lista" id="personajes-lista"></ul>
+    </div>
+  </div>
 
   <!-- Diálogo: continuar desde el marcapáginas -->
   <div class="modal" id="modal" hidden>

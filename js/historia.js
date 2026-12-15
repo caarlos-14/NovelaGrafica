@@ -56,6 +56,57 @@ export const LIBRO = {
 
 const IMG = 'Imagenes/NovelaImagenes/';
 
+/* -----------------------------------------------------------------------------
+   PERSONAJES (se ven al pulsar «Personajes» en la barra superior)
+     nombre, papel (etiqueta corta), imagen (retrato cuadrado) y descripcion.
+     Para añadir uno nuevo basta con añadir otro objeto a la lista.
+   ----------------------------------------------------------------------------- */
+
+const RETRATO = 'Imagenes/Personajes/';
+
+export const PERSONAJES = [
+  {
+    nombre: 'Manuela',
+    papel: 'Protagonista',
+    imagen: RETRATO + 'manuela.webp',
+    descripcion: 'Vive con sus padres y con su gato Michi. Cuando el coche de su padre se estropea, '
+      + 'decide buscar la forma de pagar el arreglo: el concurso felino, el puesto de gerente en Italia o un nuevo trabajo.',
+  },
+  {
+    nombre: 'Michi',
+    papel: 'El gato de Manuela',
+    imagen: RETRATO + 'michi.webp',
+    descripcion: 'Compañero inseparable de Manuela, la acompaña a todas partes. '
+      + 'Si ella se apunta al concurso felino, él es el gran concursante.',
+  },
+  {
+    nombre: 'Kevin',
+    papel: 'Amigo de Manuela',
+    imagen: RETRATO + 'kevin.webp',
+    descripcion: 'Un viejo amigo con el que Manuela se reencuentra en el parque. '
+      + 'La invita a acompañarle a Italia a unas pruebas para un puesto de gerente.',
+  },
+  {
+    nombre: 'El perro de Kevin',
+    papel: 'Mascota de Kevin',
+    imagen: RETRATO + 'perro-kevin.webp',
+    descripcion: 'Un golden retriever que va siempre con Kevin, también en el viaje a Italia.',
+  },
+  {
+    nombre: 'El padre de Manuela',
+    papel: 'Familia',
+    imagen: RETRATO + 'padre.webp',
+    descripcion: 'Su coche se rompe de vuelta a casa y el arreglo cuesta mucho dinero: '
+      + 'ese problema es el que pone en marcha la historia. Siempre anima a su hija.',
+  },
+  {
+    nombre: 'La madre de Manuela',
+    papel: 'Familia',
+    imagen: RETRATO + 'madre.webp',
+    descripcion: 'Escucha y apoya a Manuela cuando le cuenta que se ha quedado en la lista de espera del concurso.',
+  },
+];
+
 export const PLIEGOS = {
 
   /* ===================== CAPÍTULO 1 ===================== */
@@ -200,7 +251,7 @@ export const PLIEGOS = {
         bocadillos: [{ texto: '¡Siguiente, por favor!', x: 90, y: 47, tamano:'0.7' },{ texto: 'No vamos a conseguir la plaza...', x: 30, y: 30,tamano:'0.8' }] },
       { ancho: 3, imagen: IMG + 'ultimaPlaza.webp',
         bocadillos: [
-          { texto: 'Lo siento, solo queda una plaza… y con el premio reducido.', x: 80, y: 23,tamano:'0.7' },
+          { texto: 'Lo siento, no quedan plazas...', x: 80, y: 23,tamano:'0.7' },
           { texto: '¿Y ahora qué hago?', x: 35, y: 18, tipo: 'pensamiento' },
         ] },
     ],
@@ -252,22 +303,21 @@ export const PLIEGOS = {
     seccion: 'El Trabajo',
     izquierda: [
       { imagen: IMG + 'cv.webp',
-        bocadillos: [{ texto: 'Gracias, pero dejaré la plaza para otra persona.', x: 50, y: 14 }] },
+        bocadillos: [{ texto: 'Imprimiré CV, para buscar trabajo', x: 53, y: 14 }] },
       { ancho: 2, imagen: IMG + 'paseoCV.webp',
-        cartela: 'Manuela decidió centrarse en encontrar trabajo.' },
-      { imagen: IMG + 'echandoCV.webp' },
+        cartela: 'Camino al centro comercial con varios CV dispuesta a entregarlos todo en busca del trabajo que le permita ayudar a sus padres.' },
+      { imagen: IMG + 'echandoCV.webp',bocadillos: [{ texto: 'Aquí tiene mi CV', x: 66, y: 20 }] },
       { ancho: 2,imagen: IMG + 'otroTrabajo.webp',
-        bocadillos: [{ texto: '¿Cuándo podría empezar?', x: 60, y: 16 }] },
-      { imagen: IMG + 'echandoCVOnline.webp' },
-      { ancho: 2, imagen: IMG + 'buzonesTiendas.webp',
-        bocadillos: [{ texto: '¡Michi, me han cogido!', x: 40, y: 16 }] },
+        bocadillos: [{ texto: 'Tome mi CV', x: 60, y: 20 }] },
+      { imagen: IMG + 'echandoCVOnline.webp', cartela:'Manuela estaba muy decidida y se puso a echar también por los portales y páginas de las tiendas de la zona.'},
+      { ancho: 2, imagen: IMG + 'buzonesTiendas.webp',cartela:'Y para terminar y no irse con sus CV en la mano los echo a varios buzones de tiendas del centro comercial.',},
     ],
     derecha: [
-      { imagen: IMG + 'volviendoCasaCV.webp' },
+      { imagen: IMG + 'volviendoCasaCV.webp',bocadillos: [{ texto: 'Ya llegué a casa', x: 75, y: 20 }] },
       { ancho: 2, imagen: IMG + 'EsperandoLLamada.webp',
-        cartela: 'Con su primer sueldo, por fin pudo arreglar el coche.' },
+        cartela: 'Cuando llegó a casa, estuvo esperando un buen rato para ver si le llegaba alguna notificación hasta qué...' },
       { ancho: 3, imagen: IMG + 'seleccion.webp',
-        bocadillos: [{ texto: '¡Miau!', x: 70, y: 30 }] },
+        cartela: 'No obtuvo suerte y no la llamaron para ninguna entrevista ni nada, y su esperanza se quedo en nada y no obtuvo su ansiado trabajo.' },
     ],
     final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
   },
@@ -276,23 +326,22 @@ export const PLIEGOS = {
     capitulo: 'Capítulo 4',
     seccion: 'La Otra Opción',
     izquierda: [
-      { imagen: IMG + '.webp',
-        bocadillos: [{ texto: 'Gracias, pero dejaré la plaza para otra persona.', x: 50, y: 14 }] },
-      { ancho: 2, imagen: IMG + '.webp',
-        cartela: 'Manuela decidió centrarse en encontrar trabajo.' },
-      { imagen: IMG + '.webp' },
-      { ancho: 2,imagen: IMG + '.webp',
-        bocadillos: [{ texto: '¿Cuándo podría empezar?', x: 60, y: 16 }] },
-      { imagen: IMG + '.webp' },
-      { ancho: 2, imagen: IMG + '.webp',
-        bocadillos: [{ texto: '¡Michi, me han cogido!', x: 40, y: 16 }] },
+      { imagen: IMG + 'NoAceptada.webp',
+        bocadillos: [{ texto: 'No me cogieron para el concurso al final...', x: 55, y: 34 }] },
+      { ancho: 2, imagen: IMG + 'OfertaComida.webp',
+        cartela: 'La madre le propuso a Manuela ayudarla con su trabajo de comida a domicilio y para generar algo más de ingresos, y así ayudar al padre a pagar la reparación del coche.' },
+      { imagen: IMG + 'pensandoTrabajo.webp',bocadillos: [{ texto: '¿Pero cuál sería mi función?', x: 55, y: 34 }],cartela: 'Manuela no sabía cuál iba a ser su rol, pero lo que no era consciente era de que lo unico que importaba era la unión que iba a conseguir con su familia después de esto.' },
+      { ancho: 2,imagen: IMG + 'preparandoPedidos.webp',
+        cartela: 'Ambas trabajaron juntas para conseguir acabar con todos los pedidos en el menor tiempo posible y lo acabaron consiguiendo.' },
+      { imagen: IMG + 'terminandoPedidos.webp',cartela: 'Antes de pasar a enviar los platos preparados, se encargaron de empaquetar y prepararlos todos para luego hacer los repartos.' },
+      { ancho: 2, imagen: IMG + 'llevandoPedidos.webp',cartela: 'Cuando terminaron Manuela se hizo cargo de que los platos llegaran cada uno a su destino.',
+        bocadillos: [{ texto: 'Ten cuidado hija!', x: 43, y: 26 }] },
     ],
     derecha: [
-      { imagen: IMG + '.webp' },
-      { ancho: 2, imagen: IMG + '.webp',
-        cartela: 'Con su primer sueldo, por fin pudo arreglar el coche.' },
-      { ancho: 3, imagen: IMG + '.webp',
-        bocadillos: [{ texto: '¡Miau!', x: 70, y: 30 }] },
+      { imagen: IMG + 'limpiandoCocina.webp', cartela: 'Mientras la madre se quedo limpiando la cocina para poder terminar antes, ya que al ir Manuela a entregar los pedidos la hizo ganar mucho tiempo para terminar.' },
+      { ancho: 2, imagen: IMG + 'finRepartos.webp',
+        cartela: 'Y fue una alegría cuando terminó Manuela los repartos por que por primera vez habian batido record de ventas en un solo día y ganaron más de lo normal. Pero aún así necesitaban seguir trabajando para poder llegar a pagar la reparación del coche.' },
+      { ancho: 3, imagen: IMG + 'unionFamiliar.webp',cartela: 'Y gracias al trabajo de todos se puede decir que aunque no todas las cosas salgan bien, siempre quedará la familia que siempre te va a apoyar.'  },
     ],
     final: { titulo: 'Fin', texto: 'Final 3 de 3 · «El trabajo»' },
   },

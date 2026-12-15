@@ -79,6 +79,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font: 500 12px var(--fuente-mono); white-space: nowrap;
 }
 
+/* Botón «Personajes»: mismo estilo que el resto, con el azul de acento */
+.boton-texto--destacado { background: var(--azul); border-color: var(--azul); color: var(--blanco); font-weight: 600; }
+.boton-texto--destacado:hover { background: #5a99b4; }
+.boton-texto .icono-personas { width: 18px; height: 18px; fill: var(--blanco); }
+
 /* ---------- Escenario (mesa + flechas laterales) ---------- */
 .escenario {
   flex: 1;
@@ -439,3 +444,205 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font: 500 clamp(15px, 3.6cqmin, 20px)/1.35 var(--fuente-texto);
 }
 .visor .cartela--abajo { top: auto; bottom: 10px; }
+/* ---------- Símbolo de carga ----------
+   - .cargador: dentro de cada viñeta mientras su imagen se descarga
+   - .carga-libro: sobre el libro hasta que app.js pinta las primeras páginas */
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes brillo {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+
+.cargador__rueda {
+  display: block;
+  width: clamp(22px, 16cqmin, 44px); aspect-ratio: 1;
+  border: 3px solid rgba(75, 136, 162, .25);   /* Air Force Blue suave */
+  border-top-color: var(--azul);
+  border-radius: 50%;
+  animation: girar .8s linear infinite;
+}
+.cargador__rueda--grande { width: 52px; border-width: 4px; border-color: rgba(211, 212, 217, .25); border-top-color: var(--azul-claro); }
+
+/* Viñeta cargando: fondo con un brillo que pasa y la rueda en el centro */
+.cargador {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  pointer-events: none;
+}
+.vineta--cargando {
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%) 0 0 / 200% 100%,
+    linear-gradient(170deg, #f1f2f6, #e1e4ed);
+  animation: brillo 1.6s ease-in-out infinite;
+}
+/* La imagen aparece con un fundido cuando ya ha llegado */
+.vineta__img { transition: opacity .35s ease; }
+.vineta--cargando .vineta__img,
+.vineta--error .vineta__img { opacity: 0; }
+
+/* Si la imagen falla, se avisa en lugar de dejar la rueda girando */
+.vineta__fallo {
+  position: absolute; inset: 0;
+  display: grid; place-items: center; padding: 8px;
+  text-align: center; color: var(--tinta-suave);
+  font: italic 500 clamp(10px, 6cqmin, 13px)/1.3 var(--fuente-texto);
+}
+
+/* Libro: mientras se prepara se ve la rueda grande sobre el fondo índigo */
+.carga-libro {
+  position: absolute; inset: 0; z-index: 7;
+  border-radius: 10px; background: var(--indigo);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  color: var(--gris);
+}
+.carga-libro__texto { font: 700 clamp(26px, 3vw, 34px)/1 var(--fuente-titulo); letter-spacing: .02em; }
+.libro--cargando .pagina { visibility: hidden; }
+
+/* ---------- Panel de personajes ---------- */
+.modal--personajes { z-index: 35; align-items: start; overflow-y: auto; padding-block: 48px; }
+.personajes {
+  width: min(820px, 100%); padding: 22px 24px 26px;
+  background: var(--papel); border-top: 6px solid var(--azul); border-radius: 12px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .5);
+}
+.personajes__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.personajes__titulo { margin: 0; font: 700 46px/1 var(--fuente-titulo); }
+.personajes__cerrar {
+  display: grid; place-items: center; width: 38px; height: 38px; flex: none;
+  border: 1px solid rgba(27, 27, 58, .16); border-radius: 50%;
+  background: var(--blanco); font-size: 16px;
+}
+.personajes__cerrar:hover { background: var(--indigo); color: var(--blanco); }
+.personajes__intro { margin: 4px 0 18px; color: var(--tinta-suave); font-size: 14px; }
+.personajes__lista {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px;
+  margin: 0; padding: 0; list-style: none;
+}
+.personaje {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 2px solid var(--indigo); border-radius: 6px; background: var(--blanco);
+}
+.personaje__foto { position: relative; aspect-ratio: 1; background: var(--vineta); border-bottom: 2px solid var(--indigo); }
+.personaje__foto img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.personaje__texto { padding: 12px 14px 14px; }
+.personaje__nombre { margin: 0; font: 700 32px/1 var(--fuente-titulo); }
+.personaje__papel {
+  display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px;
+  background: #e3eef3; color: var(--azul);
+  font: 600 11px/1.6 var(--fuente-texto); text-transform: uppercase; letter-spacing: .05em;
+}
+.personaje__descripcion { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--tinta-suave); }
+
+/* Panel de personajes en pantallas estrechas */
+@media (max-width: 720px) {
+  .modal--personajes { padding-block: 16px; }
+  .personajes { padding: 16px; }
+}
+
+/* =========================================================================
+   PORTADA: el libro cerrado al entrar en la web
+   - .libro--cerrado: solo se ve la tapa, centrada (el libro se desplaza ¼)
+   - .libro--abriendo: la tapa gira sobre el lomo y aparecen las páginas
+   ========================================================================= */
+.libro {
+  transition: transform 1.1s cubic-bezier(.55, .05, .3, 1), background-color .5s .25s, box-shadow .5s .25s;
+}
+.libro--cerrado {
+  transform: translateX(-25%);
+  background-color: transparent;
+  box-shadow: none;
+}
+.libro > .pagina, .libro > .lomo, .libro > .cinta { transition: opacity .5s .3s; }
+.libro--cerrado > .pagina,
+.libro--cerrado > .lomo,
+.libro--cerrado > .cinta { opacity: 0; }
+
+.portada { position: absolute; inset: 0; z-index: 8; pointer-events: none; perspective: 2400px; }
+.portada__tapa {
+  position: absolute; top: -8px; bottom: -8px; left: 50%; right: -8px;
+  transform-origin: left center; transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(.55, .05, .3, 1), opacity .25s .95s;
+  pointer-events: auto;
+}
+.libro--abriendo .portada__tapa { transform: rotateY(-180deg); opacity: 0; }
+
+.portada__frente,
+.portada__dorso {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 4px 12px 12px 4px;
+}
+/* Tapa dura: índigo con un ligero relieve y el borde de las hojas asomando */
+.portada__frente {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(8px, 1.6cqi, 18px);
+  padding: clamp(18px, 3.4cqi, 44px) clamp(16px, 3cqi, 40px);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .06) 3%, transparent 7%),
+    radial-gradient(120% 90% at 70% 20%, #2b2b55, var(--indigo) 70%);
+  color: var(--gris); text-align: center;
+  box-shadow:
+    inset 0 0 0 2px rgba(169, 203, 217, .18),
+    inset 0 0 0 10px var(--indigo),
+    inset 0 0 0 11px rgba(169, 203, 217, .35),
+    3px 3px 0 -1px var(--papel),
+    6px 6px 0 -2px var(--papel-sombra),
+    0 34px 60px -24px rgba(27, 27, 58, .75);
+}
+/* Por dentro de la tapa: guarda de papel */
+.portada__dorso {
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 9px, rgba(75, 136, 162, .1) 9px 10px),
+    var(--papel);
+  border-radius: 12px 4px 4px 12px;
+}
+
+.portada__ante {
+  margin: 0;
+  font: 600 clamp(10px, 1cqi, 13px)/1 var(--fuente-mono);
+  letter-spacing: .22em; text-transform: uppercase; color: var(--azul-claro);
+}
+.portada__titulo {
+  margin: 0; color: var(--blanco);
+  font: 700 clamp(38px, 5.6cqi, 74px)/.95 var(--fuente-titulo);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+.portada__ilustracion {
+  width: 78%; aspect-ratio: 4 / 3; flex: none;
+  border: 3px solid var(--azul-claro); border-radius: 4px;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, .6);
+}
+/* La viñeta trae su propio marco blanco: se amplía un poco para recortarlo */
+.portada__ilustracion .vineta__img { transform: scale(1.08); }
+.portada__abrir {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; padding: 10px 22px;
+  border: 0; border-radius: 999px;
+  background: var(--azul); color: var(--blanco);
+  font-size: 15px; font-weight: 600;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .55);
+  transition: background .15s, transform .15s;
+}
+.portada__abrir:hover { background: #5a99b4; transform: translateY(-1px); }
+.portada__abrir:focus-visible { outline-color: var(--azul-claro); outline-offset: 3px; }
+.portada__abrir svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.portada__pista { margin: -4px 0 0; font-size: 12px; color: rgba(211, 212, 217, .6); }
+
+/* Mientras está la portada no se navega: se ocultan barra, flechas y marcapáginas */
+.portada-activa .barra,
+.portada-activa .flecha,
+.portada-activa #btn-marca,
+.portada-activa #ir-marca,
+.portada-activa #insignia-pagina { visibility: hidden; }
+
+/* Móvil: la portada ocupa el ancho y al abrir se desvanece */
+@media (max-width: 720px) {
+  .libro--cerrado { transform: none; }
+  .libro--cerrado > .pagina--der { display: none; }
+  .portada { perspective: none; }
+  .portada__tapa { inset: -4px; transition: opacity .5s, transform .5s; }
+  .libro--abriendo .portada__tapa { transform: scale(1.04); opacity: 0; }
+  .portada__dorso { display: none; }
+  .portada__titulo { font-size: 46px; }
+}

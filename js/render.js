@@ -26,6 +26,49 @@ function ocupar(el, ancho = 1, alto = 1) {
 const esVisible = (vineta, marcas) =>
   (!vineta.si || cumple(vineta.si, marcas)) && (!vineta.siNo || !cumple(vineta.siNo, marcas));
 
+/* ---------- Símbolo de carga de las imágenes ---------- */
+
+/** Círculo que gira + texto para lectores de pantalla. */
+export function crearCargador(texto = 'Cargando…') {
+  const cargador = crear('span', 'cargador');
+  cargador.setAttribute('role', 'status');
+  cargador.append(crear('span', 'cargador__rueda'), crear('span', 'solo-lectores', texto));
+  return cargador;
+}
+
+/** Quita el símbolo de carga de la viñeta de esa imagen (o marca el error). */
+function marcarImagen(img, ok) {
+  const figura = img.closest('.vineta');
+  if (!figura) return;
+  figura.classList.remove('vineta--cargando');
+  figura.classList.toggle('vineta--error', !ok);
+  figura.querySelector('.cargador')?.remove();
+  if (!ok && !figura.querySelector('.vineta__fallo')) {
+    figura.append(crear('span', 'vineta__fallo', 'No se pudo cargar la imagen'));
+  }
+}
+
+/**
+ * Revisa las imágenes que ya estaban en caché (cargadas antes de poner el
+ * aviso de "load"). Se llama cada vez que se pinta o se clona una viñeta.
+ */
+export function vigilarImagenes(raiz) {
+  for (const img of raiz.querySelectorAll('.vineta--cargando .vineta__img')) {
+    if (img.complete) marcarImagen(img, img.naturalWidth > 0);
+  }
+}
+
+// "load" y "error" no suben por el DOM, pero sí se pueden capturar desde
+// document: así sirve para las viñetas de las páginas, de la hoja que se
+// voltea y del visor, aunque sean copias (cloneNode).
+for (const tipo of ['load', 'error']) {
+  document.addEventListener(tipo, (ev) => {
+    if (ev.target instanceof HTMLImageElement && ev.target.classList.contains('vineta__img')) {
+      marcarImagen(ev.target, tipo === 'load' && ev.target.naturalWidth > 0);
+    }
+  }, true);
+}
+
 /* ---------- Piezas ---------- */
 
 function crearVineta(v) {
@@ -37,11 +80,13 @@ function crearVineta(v) {
 
   if (v.imagen) {
     const img = crear('img', 'vineta__img');
-    img.src = v.imagen;
     img.alt = v.escena ?? '';
     img.loading = 'lazy';
     img.decoding = 'async';
-    figura.append(img);
+    img.src = v.imagen;
+    // Mientras la imagen no llega se ve el símbolo de carga (ver vigilarImagenes)
+    figura.classList.add('vineta--cargando');
+    figura.append(img, crearCargador('Cargando imagen…'));
   } else {
     figura.append(crear('span', 'vineta__escena', v.escena ?? ''));
   }

@@ -2,10 +2,10 @@
    APP: une el estado, el render y el marcapáginas con la interfaz
    ============================================================================= */
 
-import { LIBRO, PLIEGOS } from './historia.js';
+import { LIBRO, PLIEGOS, PERSONAJES } from './historia.js';
 import * as Estado from './estado.js';
 import * as Marca from './marcapaginas.js';
-import { pintarPagina, encajarBocadillos } from './render.js';
+import { pintarPagina, encajarBocadillos, vigilarImagenes, crearCargador } from './render.js';
 
 const $ = (id) => document.getElementById(id);
 const dom = {
@@ -30,6 +30,14 @@ const dom = {
   modalTexto: $('modal-texto'),
   modalContinuar: $('modal-continuar'),
   modalEmpezar: $('modal-empezar'),
+  btnPersonajes: $('btn-personajes'),
+  personajes: $('personajes'),
+  personajesLista: $('personajes-lista'),
+  personajesLibro: $('personajes-libro'),
+  personajesCerrar: $('personajes-cerrar'),
+  portada: $('portada'),
+  portadaTitulo: $('portada-titulo'),
+  abrirLibro: $('abrir-libro'),
 };
 
 const DURACION_HOJA = 700;   // igual que --duracion-hoja en el CSS
@@ -38,6 +46,7 @@ const pantallaEstrecha = matchMedia('(max-width: 720px)');
 
 let estado = Estado.crearEstado();
 let animando = false;
+let libroCerrado = Boolean(dom.portada);   // al entrar se ve la portada
 let temporizadorAviso = null;
 
 const acciones = {
@@ -59,6 +68,7 @@ function pintar(contenedor, lado) {
     acciones,
   });
   encajarBocadillos(contenedor);
+  vigilarImagenes(contenedor);
 }
 
 function actualizarInterfaz() {
@@ -89,12 +99,46 @@ function actualizarInterfaz() {
   dom.btnMarca.setAttribute('aria-pressed', String(aqui));
   dom.btnMarcaTexto.textContent = aqui ? 'Quitar marcapáginas' : 'Poner marcapáginas';
   dom.irMarca.hidden = !marca || aqui;
+
+  precargarSiguientes();
 }
 
 function render() {
   pintar(dom.izq, 'izq');
   pintar(dom.der, 'der');
   actualizarInterfaz();
+}
+
+/* ---------- Precarga: descargar ya las imágenes del pliego siguiente ---------- */
+
+const precargadas = new Set();
+let temporizadorPrecarga = null;
+
+/** Ids de los pliegos que se pueden ver al pasar página desde el actual. */
+function pliegosSiguientes() {
+  if (estado.pos < estado.ruta.length - 1) return [estado.ruta[estado.pos + 1]];
+  const pliego = Estado.pliegoActual(estado);
+  if (pliego.siguiente) return [pliego.siguiente];
+  return (pliego.eleccion?.opciones ?? []).map((o) => o.destino);
+}
+
+/** Pide al navegador las imágenes de los pliegos siguientes (quedan en caché). */
+function precargarSiguientes() {
+  clearTimeout(temporizadorPrecarga);
+  // Se espera un poco para no quitar velocidad a las imágenes de la página actual
+  temporizadorPrecarga = setTimeout(() => {
+    for (const id of pliegosSiguientes()) {
+      const pliego = PLIEGOS[id];
+      if (!pliego) continue;
+      for (const v of [...(pliego.izquierda ?? []), ...(pliego.derecha ?? [])]) {
+        if (!v.imagen || precargadas.has(v.imagen)) continue;
+        precargadas.add(v.imagen);
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = v.imagen;
+      }
+    }
+  }, 1200);
 }
 
 /* ---------- Pasar página (con hoja que se voltea) ---------- */
@@ -133,6 +177,7 @@ function voltear(direccion) {
 
   pintar(debajo, ladoDebajo);
   dom.hoja.replaceChildren(frente, dorso);
+  vigilarImagenes(dom.hoja);
   dom.hoja.className = `hoja-volteo hoja-volteo--${direccion}`;
   actualizarInterfaz();
 
@@ -150,6 +195,7 @@ function voltear(direccion) {
 /* ---------- Navegación ---------- */
 
 function siguiente() {
+  if (libroCerrado) return abrirLibro();      // en la portada, «siguiente» abre el libro
   if (animando) return;
   if (pasar('adelante', () => Estado.avanzar(estado))) return;
 
@@ -169,6 +215,7 @@ function siguiente() {
 }
 
 function anterior() {
+  if (libroCerrado) return;
   pasar('atras', () => Estado.retroceder(estado));
 }
 
@@ -216,6 +263,106 @@ function cerrarModal() {
   dom.modal.hidden = true;
 }
 
+/* ---------- Portada: abrir el libro ---------- */
+
+const DURACION_PORTADA = 1100;   // igual que la transición de .portada__tapa en el CSS
+
+function abrirLibro() {
+  if (!libroCerrado) return;
+  libroCerrado = false;
+  document.body.classList.remove('portada-activa');
+
+  const terminar = () => {
+    if (!dom.portada.isConnected) return;
+    dom.portada.remove();
+    dom.libro.classList.remove('libro--cerrado', 'libro--abriendo');
+    recolocar();                            // los bocadillos ya tienen su tamaño real
+    dom.btnSiguiente.focus({ preventScroll: true });
+    // Si había un marcapáginas, se ofrece continuar ahora que el libro está abierto
+    const guardada = Marca.leer();
+    if (guardada && !Marca.estaEn(guardada, estado)) ofrecerContinuar(guardada);
+  };
+
+  if (sinMovimiento.matches) return terminar();
+  // La tapa gira hacia la izquierda y el libro se centra mientras aparecen las páginas
+  dom.libro.classList.add('libro--abriendo');
+  dom.libro.classList.remove('libro--cerrado');
+  setTimeout(terminar, DURACION_PORTADA + 100);
+}
+
+dom.abrirLibro.addEventListener('click', abrirLibro);
+
+/* ---------- Panel de personajes ---------- */
+
+function crearTarjetaPersonaje(p) {
+  const li = document.createElement('li');
+  li.className = 'personaje';
+
+  const foto = document.createElement('div');
+  foto.className = 'personaje__foto vineta--cargando';   // reutiliza el brillo de carga
+  if (p.imagen) {
+    const img = document.createElement('img');
+    img.alt = `Retrato de ${p.nombre}`;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const cargador = crearCargador(`Cargando retrato de ${p.nombre}…`);
+    const listo = () => { foto.classList.remove('vineta--cargando'); cargador.remove(); };
+    img.addEventListener('load', listo, { once: true });
+    img.addEventListener('error', () => { listo(); img.remove(); }, { once: true });
+    img.src = p.imagen;
+    foto.append(img, cargador);
+  } else {
+    foto.classList.remove('vineta--cargando');
+  }
+
+  const texto = document.createElement('div');
+  texto.className = 'personaje__texto';
+  const nombre = document.createElement('h3');
+  nombre.className = 'personaje__nombre';
+  nombre.textContent = p.nombre;
+  texto.append(nombre);
+  if (p.papel) {
+    const papel = document.createElement('span');
+    papel.className = 'personaje__papel';
+    papel.textContent = p.papel;
+    texto.append(papel);
+  }
+  if (p.descripcion) {
+    const desc = document.createElement('p');
+    desc.className = 'personaje__descripcion';
+    desc.textContent = p.descripcion;
+    texto.append(desc);
+  }
+
+  li.append(foto, texto);
+  return li;
+}
+
+let personajesCreados = false;
+
+function abrirPersonajes() {
+  if (!personajesCreados) {              // las tarjetas se crean la primera vez que se abre
+    dom.personajesLista.replaceChildren(...PERSONAJES.map(crearTarjetaPersonaje));
+    personajesCreados = true;
+  }
+  dom.personajesLibro.textContent = LIBRO.titulo;
+  dom.personajes.hidden = false;
+  dom.btnPersonajes.setAttribute('aria-expanded', 'true');
+  dom.personajesCerrar.focus();
+}
+
+function cerrarPersonajes() {
+  dom.personajes.hidden = true;
+  dom.btnPersonajes.setAttribute('aria-expanded', 'false');
+  dom.btnPersonajes.focus({ preventScroll: true });
+}
+
+dom.btnPersonajes.addEventListener('click', abrirPersonajes);
+dom.personajesCerrar.addEventListener('click', cerrarPersonajes);
+dom.personajes.addEventListener('click', (ev) => {
+  if (ev.target === dom.personajes) cerrarPersonajes();   // clic fuera del panel
+});
+
 /* ---------- Visor: ampliar una viñeta al hacer clic ---------- */
 
 // El HTML del visor se crea aquí para no tener que tocar index.html
@@ -262,6 +409,7 @@ function mostrarVinetaVisor() {
   visorMarco.style.setProperty('--ratio', width && height ? width / height : 1.5);
   visorMarco.replaceChildren(copia);
   encajarBocadillos(visorMarco);
+  vigilarImagenes(visorMarco);
   visorContador.textContent = `${visorIndice + 1} / ${visorLista.length}`;
   visorBoton('anterior').disabled = visorIndice === 0;
   visorBoton('siguiente').disabled = visorIndice === visorLista.length - 1;
@@ -333,6 +481,10 @@ dom.modalContinuar.addEventListener('click', () => { cerrarModal(); irAMarca(); 
 dom.modalEmpezar.addEventListener('click', cerrarModal);
 
 document.addEventListener('keydown', (ev) => {
+  if (!dom.personajes.hidden) {
+    if (ev.key === 'Escape') cerrarPersonajes();
+    return;
+  }
   if (!visor.hidden) {
     if (ev.key === 'Escape') cerrarVisor();
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); moverVisor(1); }
@@ -345,9 +497,17 @@ document.addEventListener('keydown', (ev) => {
     return;
   }
   if (ev.target instanceof Element && ev.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (libroCerrado) {
+    // En la portada: Enter, espacio o → abren el libro (salvo si el foco está en otro botón)
+    const enBoton = ev.target instanceof Element && ev.target.closest('button');
+    if ((ev.key === 'Enter' || ev.key === ' ') && !enBoton) { ev.preventDefault(); abrirLibro(); return; }
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); abrirLibro(); return; }
+    if (ev.key !== 'p' && ev.key !== 'P') return;   // solo se permite abrir los personajes
+  }
   if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { ev.preventDefault(); siguiente(); }
   else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); anterior(); }
   else if ((ev.key === 'b' || ev.key === 'B') && !ev.ctrlKey && !ev.metaKey && !ev.altKey) alternarMarca();
+  else if ((ev.key === 'p' || ev.key === 'P') && !ev.ctrlKey && !ev.metaKey && !ev.altKey) abrirPersonajes();
 });
 
 // Deslizar el dedo para pasar página en móvil
@@ -364,8 +524,16 @@ dom.libro.addEventListener('touchend', (ev) => {
 
 Estado.validarHistoria();
 dom.titulo.textContent = LIBRO.titulo;
+if (dom.portadaTitulo) dom.portadaTitulo.textContent = LIBRO.titulo;
 document.title = LIBRO.titulo;
 render();
+
+// El libro ya tiene sus páginas: fuera el símbolo de carga general
+// (cada imagen sigue mostrando el suyo hasta que termina de descargarse)
+dom.libro.classList.remove('libro--cargando');
+dom.libro.removeAttribute('aria-busy');
+document.getElementById('carga-libro')?.remove();
+if (dom.portada) vigilarImagenes(dom.portada);   // por si la portada ya estaba en caché
 
 // Recolocar bocadillos cuando cambia el tamaño de la ventana o terminan de cargar las fuentes
 let temporizadorResize = null;
@@ -380,5 +548,8 @@ window.addEventListener('resize', () => {
 });
 document.fonts?.ready.then(recolocar);
 
-const guardada = Marca.leer();
-if (guardada && !Marca.estaEn(guardada, estado)) ofrecerContinuar(guardada);
+// Sin portada (si se quita del HTML) se ofrece el marcapáginas nada más entrar
+if (!libroCerrado) {
+  const guardada = Marca.leer();
+  if (guardada && !Marca.estaEn(guardada, estado)) ofrecerContinuar(guardada);
+}
